@@ -69,7 +69,9 @@
     "scriptUtms": true
   },
   "meta": {
-    "pixels": []
+    "pixels": [
+      "1144133495036706"
+    ]
   },
   "headExtra": "",
   "agendaCron": "0 12 * * *",

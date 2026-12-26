@@ -43,7 +43,7 @@
   function iniciar(e) {
     var s = passo(etapas.indexOf(e));
     // vídeo: monta o player só quando a etapa abre (como o Inlead)
-    [].forEach.call(s.querySelectorAll("iframe[data-onload]"), function (f) {
+    [].forEach.call(s.querySelectorAll("[data-onload]"), function (f) {
       var cod = f.getAttribute("data-onload"); f.removeAttribute("data-onload");
       try { new Function(cod).call(f); } catch (err) {}
     });

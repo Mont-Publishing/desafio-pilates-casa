@@ -20,12 +20,22 @@ def _qr_simulado():
     return "data:image/svg+xml;base64," + base64.b64encode(svg.encode()).decode()
 
 
+def _comentario(texto):
+    """A Woovi recusa emoji no comentário e trata travessões e outros símbolos tipográficos como emoji.
+    Troca os traços e aspas por ASCII e tira qualquer caractere fora do Latin-1 (acentos ficam)."""
+    for de, para in (("\u2014", "-"), ("\u2013", "-"), ("\u2012", "-"), ("\u2212", "-"), ("\u2018", "'"), ("\u2019", "'"),
+                     ("\u201c", '"'), ("\u201d", '"'), ("\u2026", "..."), ("\u00a0", " "), ("\u2022", "-")):
+        texto = texto.replace(de, para)
+    texto = "".join(c for c in texto if ord(c) < 0x100 and (c.isprintable() or c == " "))
+    return " ".join(texto.split())[:140]
+
+
 def criar_cobranca(correlation_id, valor_centavos, comentario, cliente):
     config.exigir("Woovi (WOOVI_APP_ID)", bool(config.WOOVI_APP_ID))
     if not config.WOOVI_APP_ID:
         return {"brCode": f"PIX-SIMULADO-{correlation_id}-{valor_centavos}", "qrCodeImage": _qr_simulado()}
     corpo = {"correlationID": correlation_id, "value": int(valor_centavos),
-             "comment": comentario[:140], "expiresIn": config.PIX_EXPIRA_SEGUNDOS}
+             "comment": _comentario(comentario), "expiresIn": config.PIX_EXPIRA_SEGUNDOS}
     if cliente:
         corpo["customer"] = cliente
     url = f"{config.WOOVI_API_URL}/api/v1/charge"

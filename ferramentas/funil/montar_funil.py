@@ -7,6 +7,7 @@ Saída:
   site/quiz/index.html, site/bio/index.html e as imagens em site/funil/img/
 
 Uso:  python3 ferramentas/funil/montar_funil.py      (rode de novo se mudar algo aqui)
+      depois rode `python3 kit.py atualizar` no kit-ofertas, que põe os scripts do kit nas páginas
 """
 import glob
 import html
@@ -20,6 +21,10 @@ RAIZ = os.path.dirname(os.path.dirname(AQUI))
 SITE = os.path.join(RAIZ, "site")
 IMG = os.path.join(SITE, "funil", "img")
 CHECKOUT = "/pagamento"  # o kit troca o checkout da OnProfit por /pagamento (Pix Woovi)
+# VSL do quiz no vturb novo (conta e player). O player do Inlead original é trocado por este.
+VSL_CONTA = "b255b074-c512-4e9a-b6ed-8074817c0fe3"
+VSL_PLAYER = "6b2f5d5886933e2728dc01a0"
+VSL_VIDEO = "6b2f5d4eb2d5abf18dcdbc76"  # usado só no preload do main.m3u8
 
 FUNIS = {
     # nome: (json, pasta capturada, saída, título, redireciona desktop para)
@@ -57,8 +62,13 @@ def limpar_etapa(h):
     h = re.sub(r'(<div class="w-\[2rem\] flex justify-end">)\d+%(</div>)', r"\g<1>0%\2", h)
     h = re.sub(r'(class="progress min-w-\[1px\]" style="height: 12px; width: )[\d.]+%', r"\g<1>0%", h)
     # vídeo: volta ao embed original (o onload do vturb monta a URL com as UTMs da página)
-    h = re.sub(r'(<iframe[^>]*?)src="https://scripts\.converteai\.net/[^"]*"', r'\1src="about:blank"', h)
-    h = h.replace(' onload=" this.onload=null,', ' data-onload=" this.onload=null,')
+    # vídeo: troca o iframe do vturb original pelo player novo; o script dele só carrega quando a etapa abre
+    js = (f"var s=document.createElement('script');s.src='https://scripts.converteai.net/{VSL_CONTA}/players/"
+          f"{VSL_PLAYER}/v4/player.js';s.async=!0;document.head.appendChild(s);")
+    novo = (f'<vturb-smartplayer id="vid-{VSL_PLAYER}" data-onload="{js}" style="display: block; margin: 0 auto; '
+            f'width: 100%; max-width: 400px;"><div class="vturb-player-placeholder" style="position: relative; '
+            f'width: 100%; padding: 178.21782178217822% 0 0; z-index: 0; background-color: black;"></div></vturb-smartplayer>')
+    h = re.sub(r'<div id="ifr_[0-9a-f]+_wrapper".*?</iframe>\s*</div>\s*</div>', novo, h, flags=re.S)
     # swiper capturado já deslocado: o funil.js posiciona
     h = re.sub(r'(class="swiper-wrapper" style="[^"]*?)transform: translate3d\([^)]*\);', r"\1", h)
     return h
@@ -141,9 +151,16 @@ def montar(nome, arq_json, pasta_cap, saida, desktop_para):
 </body>
 </html>
 """
-    if "converteai.net" in pagina:  # o Inlead carrega o SDK do player vturb no <head>
-        pagina = pagina.replace("</head>", '<script src="https://scripts.converteai.net/lib/js/smartplayer-wc/v4/sdk.js" async></script>\n</head>', 1)
+    if f"vid-{VSL_PLAYER}" in pagina:  # pré-carregamento que o vturb manda colocar no <head>
+        pagina = pagina.replace("</head>", (
+            '<script>!function(i,n){i._plt=i._plt||(n&&n.timeOrigin?n.timeOrigin+n.now():Date.now())}(window,performance);</script>\n'
+            f'<link rel="preload" href="https://scripts.converteai.net/{VSL_CONTA}/players/{VSL_PLAYER}/v4/player.js" as="script">\n'
+            '<link rel="preload" href="https://scripts.converteai.net/lib/js/smartplayer-wc/v4/smartplayer.js" as="script">\n'
+            f'<link rel="preload" href="https://cdn.converteai.net/{VSL_CONTA}/{VSL_VIDEO}/main.m3u8" as="fetch">\n'
+            '<link rel="dns-prefetch" href="https://cdn.converteai.net">\n<link rel="dns-prefetch" href="https://scripts.converteai.net">\n'
+            '<link rel="dns-prefetch" href="https://images.converteai.net">\n<link rel="dns-prefetch" href="https://license.vturb.com">\n</head>'), 1)
     pagina = imagens_locais(pagina)
+    pagina = re.sub(r"https://pay\.onprofit\.com\.br/[^\"'\s<>]*", CHECKOUT, pagina)  # checkout da OnProfit -> Pix do kit
     destino = os.path.join(SITE, saida)
     os.makedirs(os.path.dirname(destino), exist_ok=True)
     open(destino, "w", encoding="utf-8").write(pagina)

@@ -9,7 +9,7 @@ Saída:    site/finalizar-inscricao/index.html, site/obrigado/index.html e os ar
 - "COMPRAR CARDÁPIO" passa a gerar o Pix do cardápio na própria página (site/wp/upsell.js).
 - "NÃO COMPRAR CARDÁPIO" vai para /obrigado/.
 
-Uso:  python3 ferramentas/wp/clonar_wp.py
+Uso:  python3 ferramentas/wp/clonar_wp.py   (depois: `python3 kit.py atualizar` no kit-ofertas)
 """
 import os
 import re
@@ -24,6 +24,9 @@ PAGINAS = {
     "finalizar-inscricao-desafio-2p.html": "finalizar-inscricao/index.html",
     "obrigado.html": "obrigado/index.html",
 }
+# VSL do upsell no vturb novo: troca conta e player do original
+VSL_CONTA_ANTIGA, VSL_PLAYER_ANTIGO = "3b97e218-32f3-4b4e-bd42-156bc5536a12", "69fcea5f8b675ed05591c974"
+VSL_CONTA, VSL_PLAYER, VSL_VIDEO = "b255b074-c512-4e9a-b6ed-8074817c0fe3", "6b2f53019b2c00fe6917fd65", "6b2f52fe86933e2728dbff24"
 LINKS = {
     "https://pay.onprofit.com.br/mSIupwXn?off=eguiJ0": "#comprar-cardapio",  # upsell (versão Pix)
     "https://laystrancoso.com/obrigado": "/obrigado/",
@@ -89,6 +92,19 @@ def clonar(entrada, saida):
     # e-mail protegido pelo Cloudflare
     h = re.sub(r'<a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="([0-9a-f]+)">[^<]*</a>',
                lambda m: f'<a href="mailto:{email_cf(m.group(1))}">{email_cf(m.group(1))}</a>', h)
+    if VSL_PLAYER_ANTIGO in h:
+        h = h.replace(VSL_CONTA_ANTIGA, VSL_CONTA).replace(VSL_PLAYER_ANTIGO, VSL_PLAYER)
+        h = h.replace(f'<vturb-smartplayer id="vid-{VSL_PLAYER}" style="display: block; margin: 0 auto; width: 100%; max-width: 400px;"></vturb-smartplayer>',
+                      f'<vturb-smartplayer id="vid-{VSL_PLAYER}" style="display: block; margin: 0 auto; width: 100%; max-width: 400px;">'
+                      '<div class="vturb-player-placeholder" style="position: relative; width: 100%; padding: 178.21782178217822% 0 0; '
+                      'z-index: 0; background-color: black;"></div></vturb-smartplayer>')
+        h = h.replace("</head>", (
+            '<script>!function(i,n){i._plt=i._plt||(n&&n.timeOrigin?n.timeOrigin+n.now():Date.now())}(window,performance);</script>\n'
+            f'<link rel="preload" href="https://scripts.converteai.net/{VSL_CONTA}/players/{VSL_PLAYER}/v4/player.js" as="script">\n'
+            '<link rel="preload" href="https://scripts.converteai.net/lib/js/smartplayer-wc/v4/smartplayer.js" as="script">\n'
+            f'<link rel="preload" href="https://cdn.converteai.net/{VSL_CONTA}/{VSL_VIDEO}/main.m3u8" as="fetch">\n'
+            '<link rel="dns-prefetch" href="https://cdn.converteai.net">\n<link rel="dns-prefetch" href="https://scripts.converteai.net">\n'
+            '<link rel="dns-prefetch" href="https://images.converteai.net">\n<link rel="dns-prefetch" href="https://license.vturb.com">\n</head>'), 1)
     for de, para in LINKS.items():
         h = h.replace(f'href="{de}"', f'href="{para}"')
     if "#comprar-cardapio" in h:

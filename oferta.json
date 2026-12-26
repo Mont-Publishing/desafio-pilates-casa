@@ -4,6 +4,9 @@
   "suporte": "contato@laystrancoso.com.br",
   "taxaGatewayPercentual": 0.8,
   "canalAcesso": "whatsapp",
+  "parceiro": {
+    "obrigatorio": false
+  },
   "produto": {
     "id": "principal",
     "nome": "Desafio Pilates em casa 50+",

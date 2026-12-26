@@ -11,7 +11,7 @@ import uuid
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 
-from . import config, envio, extensao, membros, meta, parceiro, utmify, woovi
+from . import config, envio, extensao, membros, meta, parceiro, utmify, woovi, track
 from .store import agora_iso, banco
 
 EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[a-zA-Z]{2,}$")
@@ -142,6 +142,8 @@ def confirmar_pagamento(corr):
             pago["dados"] = {**(p.get("dados") or {}), **extra}
         novo = banco().atualizar(p["id"], pago, {"status": "neq.pago"})
         p = novo or banco().obter("id", p["id"])
+        if novo:  # só quem virou o status registra (webhook, consulta e cron podem chegar juntos)
+            track.servidor("pago", pedido=p, valor=p.get("valor_centavos"), dados={"origem": p.get("origem") or "checkout"})
     pos_pagamento(p)
     return p
 
@@ -223,6 +225,7 @@ def r_pix(corpo, ip, cab):
             p = None
     if p and p["status"] == "pago":
         return _json({"id": p["id"], "pago": True, "token": p["token"], "destino": _destino(p)})
+    rastreio["v"], rastreio["s"] = track.ids(cab, p)  # o "pago" do webhook cai no mesmo visitante
     dados = {"nome": nome, "email": email or None, "whatsapp": fone, "cpf": cpf or None,
              "itens": itens, "valor_centavos": valor, "ip": ip, "rastreio": rastreio}
     if utm:
@@ -241,6 +244,7 @@ def r_pix(corpo, ip, cab):
     else:
         p = banco().criar({"oferta": config.SLUG, **dados})
     p = _gerar_pix(p, itens, valor)
+    track.servidor("pix_gerado", cab, p, valor=valor, dados={"origem": "checkout", "itens": ",".join(itens)})
     return _json({"id": p["id"], "pago": False, "pix": _resumo_pix(p)})
 
 
@@ -415,7 +419,7 @@ def r_acesso_item(token, id_, ip=None, cab=None):
 
 # ---------- funil e extensão da oferta ----------
 
-def r_lead(corpo, ip):
+def r_lead(corpo, ip, cab=None):
     """O funil guarda o que a pessoa escolheu antes do checkout (ex.: nome e modelo do certificado).
     Devolve o id; o funil manda para /pagamento?id=<id>, que já abre preenchido."""
     nome = re.sub(r"\s+", " ", str(corpo.get("nome") or "")).strip()[:80]
@@ -436,7 +440,9 @@ def r_lead(corpo, ip):
                 return _json({"id": p["id"]})
         except ValueError:
             pass
-    p = banco().criar({**novo, "status": "lead", "itens": [], "ip": ip})
+    v, s = track.ids(cab)
+    p = banco().criar({**novo, "status": "lead", "itens": [], "ip": ip, "rastreio": {"v": v, "s": s}})
+    track.servidor("lead", cab, p)
     return _json({"id": p["id"]})
 
 
@@ -523,6 +529,7 @@ def _cliente_app(q):
 def r_app_acesso(q, ip=None, cab=None):
     cliente = _cliente_app(q)
     registrar_acesso("app", ip, cab, cliente=cliente)
+    track.servidor("app", cab)
     compras = membros.compras_de(cliente)
     pendentes = banco().listar({"cliente_id": f"eq.{cliente['id']}", "origem": "eq.app",
                                 "status": "eq.aguardando_pagamento"}, 20, "criado_em.desc")
@@ -602,9 +609,11 @@ def r_app_pix(corpo, ip, cab):
         "nome": cliente.get("nome") or "Cliente", "email": cliente.get("email"), "whatsapp": cliente.get("whatsapp"),
         "itens": [produto], "valor_centavos": valor, "ip": ip, "origem": "app", "cliente_id": cliente["id"],
         "rastreio": {"fbp": m.get("fbp") if re.fullmatch(r"fb\.\d\.\d+\.\d+", str(m.get("fbp") or "")) else None,
-                     "fbc": None, "ua": str(cab.get("user-agent") or "")[:250] or None, "url": f"{config.SITE_URL}/app/"},
+                     "fbc": None, "ua": str(cab.get("user-agent") or "")[:250] or None, "url": f"{config.SITE_URL}/app/",
+                     "v": track.ids(cab)[0], "s": track.ids(cab)[1]},
     })
     p = _gerar_pix(p, [produto], valor)
+    track.servidor("pix_gerado", cab, p, valor=valor, dados={"origem": "app", "itens": produto})
     return _json({"id": p["id"], "pago": False, "pix": _resumo_pix(p)})
 
 
@@ -671,8 +680,11 @@ def tratar(metodo, caminho, query_str, corpo_bytes, cabecalhos=None):
             return r_dev_pagar(q)
         if partes == ["saude"]:
             return r_saude()
+        if partes == ["t"] and metodo == "POST":  # etapas do funil vistas no navegador (kit_eventos)
+            track.r_track(corpo, cab)
+            return 204, {"Cache-Control": "no-store"}, b""
         if partes == ["lead"] and metodo == "POST":
-            return r_lead(corpo, ip)
+            return r_lead(corpo, ip, cab)
         if partes[:1] == ["ext"]:
             return r_ext(metodo, partes[1:], q, corpo, cab, ip, corpo_bytes if partes[:1] == ["ext"] else b"")
         if partes[:1] == ["app"]:

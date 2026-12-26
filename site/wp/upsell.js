@@ -33,6 +33,7 @@
 
   function pago(pedido, valor) {
     clearInterval(timer);
+    if (window.KIT && window.KIT.etapa) window.KIT.etapa("upsell_pago", { valor: valor }, pedido);
     if (window.KIT) window.KIT.evento("Purchase", { value: valor / 100, currency: "BRL" }, pedido);
     location.href = "/obrigado/";
   }
@@ -51,6 +52,7 @@
       var t = c.querySelector("textarea"); t.select();
       (navigator.clipboard ? navigator.clipboard.writeText(p.brCode) : Promise.reject()).catch(function () { document.execCommand("copy"); });
       this.textContent = "CÓDIGO COPIADO!";
+      if (window.KIT && window.KIT.etapa) window.KIT.etapa("upsell_copiou", null, r.id);
     };
     c.querySelector(".fe").onclick = fechar;
     if (local) c.querySelector(".dev").onclick = function () { fetch("/api/dev/pagar?id=" + encodeURIComponent(r.id), { method: "POST" }); };
@@ -66,6 +68,7 @@
     var a = e.target.closest('a[href="#comprar-cardapio"]');
     if (!a) return;
     e.preventDefault();
+    if (window.KIT && window.KIT.etapa) window.KIT.etapa("upsell_quer", null, id);
     if (!id) return erro("Não encontramos sua compra. Fale com o suporte.");
     abrir('<h3>Gerando seu Pix...</h3><div class="st">Só um instante.</div>');
     fetch("/api/ext/upsell", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: id }) })

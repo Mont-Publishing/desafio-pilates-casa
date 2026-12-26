@@ -87,6 +87,35 @@ create table if not exists public.kit_acessos (
 create index if not exists kit_acessos_cliente_idx on public.kit_acessos (oferta, cliente_id, criado_em);
 create index if not exists kit_acessos_pedido_idx on public.kit_acessos (oferta, pedido_id, criado_em);
 
+-- Rastreamento do funil: uma linha por etapa (o Mont Info lê esta tabela para o painel de cada oferta).
+-- etapa/ordem seguem o padrão do kit (oferta_kit/track.py): visita 10, etapas da oferta 20+, lead 80,
+-- checkout 85, pix_gerado 90, pix_copiado 92, pago 100, app 110. Funil = visitantes distintos por etapa.
+create table if not exists public.kit_eventos (
+  id               bigint generated always as identity primary key,
+  oferta           text not null,
+  etapa            text not null,
+  rotulo           text,
+  ordem            int,
+  origem           text not null default 'navegador',   -- navegador | servidor
+  visitante        text,
+  sessao           text,
+  pedido_id        uuid,
+  valor_centavos   int,
+  pagina           text,
+  utm_source       text,
+  utm_medium       text,
+  utm_campaign     text,
+  utm_content      text,
+  utm_term         text,
+  dispositivo      text,                                -- mobile | desktop
+  pais             text,
+  dados            jsonb not null default '{}'::jsonb,
+  criado_em        timestamptz not null default now()
+);
+create index if not exists kit_eventos_etapa_idx on public.kit_eventos (oferta, criado_em, etapa);
+create index if not exists kit_eventos_visitante_idx on public.kit_eventos (oferta, visitante, criado_em);
+create index if not exists kit_eventos_campanha_idx on public.kit_eventos (oferta, utm_campaign, criado_em);
+
 -- Bucket privado para mídias grandes do app (áudio, vídeo, PDF > 4 MB). O app entrega por link temporário.
 insert into storage.buckets (id, name, public) values ('kit-midia', 'kit-midia', false) on conflict (id) do nothing;
 
@@ -95,3 +124,4 @@ alter table public.kit_pedidos  enable row level security;
 alter table public.kit_clientes enable row level security;
 alter table public.kit_compras  enable row level security;
 alter table public.kit_acessos  enable row level security;
+alter table public.kit_eventos  enable row level security;

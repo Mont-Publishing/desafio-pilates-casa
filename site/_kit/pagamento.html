@@ -56,6 +56,18 @@
     animation: gira 1s linear infinite; display: inline-block; }
   @keyframes gira { to { transform: rotate(360deg); } }
   [hidden] { display: none !important; }
+  /* Checkout como etapa do funil (iframe): mesma coluna, logo, seta e barra de progresso do quiz */
+  html.etapa, html.etapa body { background: transparent; }
+  html.etapa body { font-family: var(--fonte, inherit); }
+  html.etapa main { max-width: 512px; padding: 20px 20px 40px; }
+  html.etapa .logo { width: 96px; max-width: none; max-height: none; height: auto; margin: 0 auto 30px; }
+  @media (min-width: 640px) { html.etapa .logo { width: 112px; } }
+  .topo { display: flex; align-items: center; gap: 12px; margin: 0 0 18px; }
+  .topo button { width: 40px; height: 40px; flex: none; border: 0; border-radius: 50%; cursor: pointer; display: grid; place-items: center;
+    background: var(--cartao); color: var(--texto-cartao); box-shadow: 0 1px 3px rgba(0,0,0,.1), 0 1px 2px -1px rgba(0,0,0,.1); transition: transform .15s; }
+  .topo button:active { transform: scale(.95); }
+  .topo .trilho { flex: 1; height: 12px; border-radius: 99px; overflow: hidden; background: color-mix(in srgb, var(--texto) 10%, transparent); }
+  .topo .trilho i { display: block; height: 100%; width: 100%; border-radius: 99px; background: var(--destaque); }
 </style>
 <!-- kit-ofertas:inicio -->
 <script src="/_kit/oferta.js"></script>
@@ -65,6 +77,10 @@
 <body>
 <main>
   <img class="logo" id="logo" alt="" hidden/>
+  <div class="topo" id="topo" hidden>
+    <button type="button" id="etapa-voltar" aria-label="Voltar"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg></button>
+    <div class="trilho" aria-hidden="true"><i></i></div>
+  </div>
   <p id="carregando">Carregando...</p>
 
   <section id="formulario" hidden>
@@ -126,6 +142,18 @@
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
 
   var tema = O.tema || {}, raiz = document.documentElement.style;
+  // Etapa do funil: pega a fonte da página do funil e mostra a seta + barra do quiz.
+  if (window.KIT_EMBUTIDO) {
+    document.documentElement.classList.add("etapa");
+    $("topo").hidden = false;
+    $("etapa-voltar").addEventListener("click", function () { try { window.parent.KIT.fecharCheckout(); } catch (e) { history.back(); } });
+    try {
+      var pd = window.parent.document;
+      [].forEach.call(pd.querySelectorAll('link[rel="stylesheet"][href*="fonts.googleapis"], link[rel="preconnect"]'), function (l) { document.head.appendChild(l.cloneNode()); });
+      var alvo = pd.querySelector("main") || pd.body;
+      raiz.setProperty("--fonte", window.parent.getComputedStyle(alvo).fontFamily);
+    } catch (e) {}
+  }
   Object.keys(tema).forEach(function (k) { raiz.setProperty("--" + k.replace(/[A-Z]/g, function (m) { return "-" + m.toLowerCase(); }), tema[k]); });
   document.title = "Pagamento | " + O.nome;
   if (CK.logo) { $("logo").src = CK.logo; $("logo").hidden = false; }
@@ -185,13 +213,17 @@
     $("total").textContent = brl(soma);
   }
 
-  function mostrar(s) { ["carregando", "formulario", "pix"].forEach(function (x) { $(x).hidden = x !== s; }); window.scrollTo({ top: 0 }); }
+  function mostrar(s) {
+    ["carregando", "formulario", "pix"].forEach(function (x) { $(x).hidden = x !== s; }); window.scrollTo({ top: 0 });
+    if (s !== "carregando" && window.KIT_EMBUTIDO) try { window.parent.KIT._checkoutPronto(); } catch (e) {}
+  }
   function erro(m) { $("erro").textContent = m; $("erro").hidden = !m; }
   function irAcesso(token, valor, destino) {
     if (valor) KIT.evento("Purchase", { value: valor / 100, currency: "BRL", content_type: "product" }, id);
     // Com app de membros, o servidor manda o link pessoal do app; sem app, a página /acesso/<token>.
     var url = /^\/[^\/]/.test(destino || "") ? destino : "/acesso/" + encodeURIComponent(token);
-    setTimeout(function () { location.replace(url); }, valor ? 400 : 0);
+    // Checkout como etapa do funil (iframe): o app abre na janela toda.
+    setTimeout(function () { try { if (window.KIT_EMBUTIDO) return window.top.location.replace(url); } catch (e) {} location.replace(url); }, valor ? 400 : 0);
   }
   async function api(m, url, corpo) {
     var r = await fetch(url, { method: m, cache: "no-store", headers: corpo ? { "Content-Type": "application/json" } : {}, body: corpo ? JSON.stringify(corpo) : undefined });

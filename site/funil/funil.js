@@ -41,6 +41,9 @@
   }
 
   function iniciar(e) {
+    // rastreamento do funil (kit_eventos): trocar de etapa só muda o "hidden", que o kit não observa.
+    // O kit confere a tela a cada replaceState, então avisamos assim (etapas que avançam sozinhas, como o "analisando").
+    try { history.replaceState(history.state, ""); } catch (err) {}
     var s = passo(etapas.indexOf(e));
     // vídeo: monta o player só quando a etapa abre (como o Inlead)
     [].forEach.call(s.querySelectorAll("[data-onload]"), function (f) {
@@ -54,6 +57,8 @@
       timers.push(setTimeout(function () {
         d.classList.remove("is-collapsed");
         setTimeout(function () { d.classList.add("is-settled"); }, 350);
+        // rastreamento do funil (kit_eventos): o botão de compra apareceu
+        if (window.KIT && window.KIT.etapa && d.querySelector('[data-href="/pagamento"]')) window.KIT.etapa("oferta_liberada");
       }, r.segundos * 1000));
     });
     e.loadings.forEach(function (L) {

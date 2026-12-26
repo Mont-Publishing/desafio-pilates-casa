@@ -73,6 +73,172 @@
       "1144133495036706"
     ]
   },
+  "track": {
+    "etapas": [
+      {
+        "nome": "q01_idade",
+        "rotulo": "Quiz 1: idade",
+        "texto": "Desafio específico para sua idade e objetivo"
+      },
+      {
+        "nome": "q02_corpo",
+        "rotulo": "Quiz 2: corpo hoje",
+        "texto": "Como você classifica seu corpo hoje?"
+      },
+      {
+        "nome": "q03_patologia",
+        "rotulo": "Quiz 3: patologias",
+        "texto": "Você tem alguma patologia?"
+      },
+      {
+        "nome": "q04_dia_a_dia",
+        "rotulo": "Quiz 4: dificuldades no dia a dia",
+        "texto": "Você tem dificuldades para fazer tarefas do dia a dia?"
+      },
+      {
+        "nome": "q05_meta_kg",
+        "rotulo": "Quiz 5: quantos quilos",
+        "texto": "Quantos quilos você gostaria de eliminar?"
+      },
+      {
+        "nome": "q06_prova_social",
+        "rotulo": "Quiz 6: meta possível (prova social)",
+        "texto": "Já ajudamos mais de 20 mil mulheres"
+      },
+      {
+        "nome": "q07_corpo_desejado",
+        "rotulo": "Quiz 7: corpo desejado",
+        "texto": "Qual é o corpo que você gostaria de ter?"
+      },
+      {
+        "nome": "q08_metabolismo",
+        "rotulo": "Quiz 8: metabolismo",
+        "texto": "Como é seu metabolismo?"
+      },
+      {
+        "nome": "q09_inseguranca",
+        "rotulo": "Quiz 9: insegurança nos exercícios",
+        "texto": "Se sente insegura na hora de fazer"
+      },
+      {
+        "nome": "q10_barriga",
+        "rotulo": "Quiz 10: gordura na barriga",
+        "texto": "Você acumula gordura na barriga com facilidade?"
+      },
+      {
+        "nome": "q11_apos_50",
+        "rotulo": "Quiz 11: dores e peso após os 50",
+        "texto": "percebeu aumento das dores e ganho de peso?"
+      },
+      {
+        "nome": "q12_analise_1",
+        "rotulo": "Quiz 12: analisando (causa raiz)",
+        "texto": "Identificando a causa raiz do problema"
+      },
+      {
+        "nome": "q13_causa_raiz",
+        "rotulo": "Quiz 13: causa raiz identificada",
+        "texto": "SEU PROBLEMA É:"
+      },
+      {
+        "nome": "q14_objetivos",
+        "rotulo": "Quiz 14: outros objetivos",
+        "texto": "Pode marcar vários:"
+      },
+      {
+        "nome": "q15_impedimento",
+        "rotulo": "Quiz 15: o que impede",
+        "texto": "O que mais te impede de fazer exercícios"
+      },
+      {
+        "nome": "q16_rotina",
+        "rotulo": "Quiz 16: dia a dia",
+        "texto": "Como é seu dia a dia?"
+      },
+      {
+        "nome": "q17_exercicio",
+        "rotulo": "Quiz 17: já faz exercício",
+        "texto": "Atualmente você faz algum tipo de exercício?"
+      },
+      {
+        "nome": "q18_analise_2",
+        "rotulo": "Quiz 18: analisando (solução)",
+        "texto": "Identificando a solução para seu caso"
+      },
+      {
+        "nome": "q19_resultado",
+        "rotulo": "Quiz 19: resultado (pilates é perfeito)",
+        "texto": "POR QUE O PILATES É PERFEITO PARA SEU CASO?"
+      },
+      {
+        "nome": "q20_acredita",
+        "rotulo": "Quiz 20: acredita no pilates",
+        "texto": "irão te ajudar?"
+      },
+      {
+        "nome": "q21_se_nada_mudar",
+        "rotulo": "Quiz 21: se nada mudar",
+        "texto": "Se nada mudar, como será sua vida"
+      },
+      {
+        "nome": "q22_disposta",
+        "rotulo": "Quiz 22: disposta a dedicar minutos",
+        "texto": "para mudar sua realidade?"
+      },
+      {
+        "nome": "q23_protocolo",
+        "rotulo": "Quiz 23: preparando o protocolo",
+        "texto": "PREPARANDO SEU PROTOCOLO"
+      },
+      {
+        "nome": "vsl",
+        "rotulo": "Chegou no vídeo (VSL)",
+        "texto": "LIBERAR SEU ACESSO AO DESAFIO"
+      },
+      {
+        "nome": "oferta_liberada",
+        "rotulo": "Botão de compra apareceu (270 s de vídeo)"
+      },
+      {
+        "nome": "bio",
+        "rotulo": "Página de vendas (bio)",
+        "url": "/bio"
+      },
+      {
+        "nome": "upsell",
+        "rotulo": "Upsell: viu a página do cardápio",
+        "url": "/finalizar-inscricao",
+        "ordem": 101
+      },
+      {
+        "nome": "upsell_quer",
+        "rotulo": "Upsell: clicou em comprar o cardápio",
+        "ordem": 102
+      },
+      {
+        "nome": "upsell_copiou",
+        "rotulo": "Upsell: copiou o Pix do cardápio",
+        "ordem": 103
+      },
+      {
+        "nome": "upsell_pago",
+        "rotulo": "Upsell: pagou o cardápio",
+        "ordem": 104
+      },
+      {
+        "nome": "upsell_recusou",
+        "rotulo": "Upsell: não quis o cardápio",
+        "clique": "NÃO COMPRAR CARDÁPIO",
+        "ordem": 105
+      },
+      {
+        "nome": "obrigado",
+        "rotulo": "Página de obrigado",
+        "url": "/obrigado",
+        "ordem": 106
+      }
+    ]
+  },
   "headExtra": "",
   "agendaCron": "0 12 * * *",
   "incluirArquivos": [

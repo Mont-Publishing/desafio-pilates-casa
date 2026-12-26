@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Entrar</title>
+<link rel="icon" href="/favicon.png">
+<style>
+:root{--fundo:#f0f2f5;--cartao:#fff;--texto:#1c1e21;--sub:#65676b;--linha:#e4e6eb;--primaria:#8e2350;--verde:#2e9e5b;--verm:#d93d4a;
+  --fonte-titulo:Georgia,'Times New Roman',serif;--fonte:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{min-height:100vh;background:var(--fundo);color:var(--texto);font:400 16px/1.5 var(--fonte);display:grid;place-items:center;padding:20px}
+main{width:100%;max-width:420px;background:var(--cartao);border-radius:16px;box-shadow:0 1px 3px rgba(0,0,0,.12);padding:28px 22px;text-align:center}
+.logo{width:72px;height:72px;border-radius:16px;object-fit:cover;margin:0 auto 12px;display:block}
+h1{font:700 30px/1.15 var(--fonte-titulo);color:var(--primaria);margin-bottom:6px}
+p{color:var(--sub);margin-bottom:18px}
+label{display:block;text-align:left;font-weight:700;font-size:14px;margin-bottom:6px}
+input{width:100%;font:inherit;font-size:17px;padding:14px;border:1px solid var(--linha);border-radius:10px;background:var(--fundo);color:var(--texto);margin-bottom:12px}
+button{width:100%;min-height:50px;border:0;border-radius:10px;background:var(--primaria);color:#fff;font:800 16px var(--fonte);cursor:pointer}
+button:disabled{opacity:.6}
+.msg{margin:14px 0 0;font-weight:600;font-size:15px}
+.msg.ok{color:var(--verde)}.msg.erro{color:var(--verm)}
+.miudo{font-size:13px;margin:18px 0 0}
+.miudo a{color:var(--primaria);font-weight:700}
+</style>
+<!-- kit-ofertas:inicio -->
+<script src="/_kit/oferta.js"></script>
+<script src="/_kit/kit.js"></script>
+<!-- kit-ofertas:fim -->
+</head>
+<body>
+<main>
+  <img class="logo" id="logo" alt="" hidden>
+  <h1 id="titulo">Entrar</h1>
+  <p id="texto"></p>
+  <form id="f" novalidate>
+    <label for="contato" id="rotulo"></label>
+    <input id="contato" autocomplete="on">
+    <button id="b" type="submit">Receber meu link de acesso</button>
+  </form>
+  <p class="msg" id="msg" hidden></p>
+  <p class="miudo" id="suporte" hidden></p>
+</main>
+<script>
+(function () {
+  "use strict";
+  var O = window.KIT_OFERTA || {}, A = O.app || {}, $ = function (id) { return document.getElementById(id); };
+  var whats = O.canalAcesso === "whatsapp";
+  var tema = A.tema || {}, raiz = document.documentElement.style;
+  Object.keys(tema).forEach(function (k) { raiz.setProperty("--" + k.replace(/[A-Z]/g, function (m) { return "-" + m.toLowerCase(); }), tema[k]); });
+
+  // Já entrou neste aparelho? Vai direto para o app.
+  try { if (localStorage.getItem("kit_app_ref_" + O.slug) && !/[?&]e=/.test(location.search)) { location.replace("/app/"); return; } } catch (e) {}
+
+  document.title = "Entrar | " + (A.nome || O.nome || "");
+  $("titulo").textContent = A.nome || O.nome || "Entrar";
+  if (A.logo) { $("logo").src = A.logo; $("logo").hidden = false; }
+  $("texto").textContent = A.textoLogin || ("Digite o " + (whats ? "WhatsApp" : "e-mail") + " que você usou na compra. Vamos te mandar o seu link de acesso " + (whats ? "no WhatsApp." : "por e-mail."));
+  if (/[?&]e=link/.test(location.search)) { $("msg").textContent = "Esse link não vale mais. Peça um novo abaixo."; $("msg").className = "msg erro"; $("msg").hidden = false; }
+  $("rotulo").textContent = whats ? "Seu WhatsApp (com DDD)" : "Seu e-mail";
+  var inp = $("contato");
+  inp.type = whats ? "tel" : "email"; inp.inputMode = whats ? "tel" : "email";
+  inp.placeholder = whats ? "(21) 99999-9999" : "voce@email.com";
+  if (O.suporte) { $("suporte").innerHTML = 'Não recebeu? Fale com <a href="mailto:' + O.suporte.replace(/[<>"]/g, "") + '">' + O.suporte.replace(/[<>&"]/g, "") + "</a>"; $("suporte").hidden = false; }
+  // "email": {"ativo": false}: o kit não manda link nenhum; quem perdeu o acesso fala com o suporte.
+  if (!whats && O.emailAtivo === false) {
+    $("texto").textContent = A.textoLogin || "O seu acesso abre pelo link que apareceu logo depois do pagamento. Se você trocou de aparelho ou perdeu o link, fale com o suporte e mandamos de novo.";
+    $("f").hidden = true;
+    if (!$("msg").hidden) $("msg").textContent = "Esse link não vale mais. Fale com o suporte para receber um novo.";
+    if (O.suporte) { $("suporte").innerHTML = 'Suporte: <a href="mailto:' + O.suporte.replace(/[<>"]/g, "") + '">' + O.suporte.replace(/[<>&"]/g, "") + "</a>"; $("suporte").hidden = false; }
+    return;
+  }
+  if (whats) inp.addEventListener("input", function () {
+    var d = inp.value.replace(/\D/g, "").slice(0, 11);
+    inp.value = d.length > 6 ? "(" + d.slice(0, 2) + ") " + d.slice(2, d.length - 4) + "-" + d.slice(-4) : d.length > 2 ? "(" + d.slice(0, 2) + ") " + d.slice(2) : d;
+  });
+
+  $("f").addEventListener("submit", async function (e) {
+    e.preventDefault();
+    var b = $("b"), msg = $("msg");
+    b.disabled = true; b.textContent = "Enviando...";
+    try {
+      var r = await fetch("/api/app/link", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ contato: inp.value }) });
+      var j = await r.json().catch(function () { return {}; });
+      if (!r.ok) throw new Error(j.erro || "Não deu certo agora. Tente de novo.");
+      msg.textContent = "Pronto! Se esse " + (whats ? "WhatsApp" : "e-mail") + " tem compra com a gente, o link chega em instantes" + (whats ? "." : ". Olhe também o spam.");
+      msg.className = "msg ok";
+    } catch (err) { msg.textContent = err.message; msg.className = "msg erro"; }
+    msg.hidden = false; b.disabled = false; b.textContent = "Receber meu link de acesso";
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+{
+  "nome": "Desafio Pilates em casa 50+",
+  "slug": "desafio-pilates-casa",
+  "suporte": "contato@laystrancoso.com.br",
+  "taxaGatewayPercentual": 0.8,
+  "canalAcesso": "whatsapp",
+  "produto": {
+    "id": "principal",
+    "nome": "Desafio Pilates em casa 50+",
+    "descricao": "Desafio de pilates em casa para mulheres com mais de 50 anos: aulas no app, grupo de apoio e aulas ao vivo.",
+    "preco": 2990,
+    "precoDe": 9700,
+    "imagem": "/funil/img/md-Mfadi-copia-de-copia-de-pilates-em-casa-3.png",
+    "entrega": {
+      "tipo": "link",
+      "url": "/api/ext/app/entrar/{token}",
+      "rotulo": "ACESSAR O APP"
+    }
+  },
+  "extras": [
+    {
+      "id": "cardapio",
+      "nome": "Alimentação anti-inflamatória",
+      "descricao": "Cardápio anti-inflamatório para acelerar os resultados do desafio.",
+      "preco": 1990,
+      "checkout": false,
+      "entrega": {
+        "tipo": "arquivo",
+        "arquivo": "alimentacao-anti-inflamatoria.pdf",
+        "rotulo": "BAIXAR O CARDÁPIO"
+      }
+    }
+  ],
+  "checkout": {
+    "titulo": "Falta só um passo!",
+    "subtitulo": "",
+    "selo": "PAGAMENTO SEGURO",
+    "logo": "/funil/img/md-Mfadi-copia-de-copia-de-pilates-em-casa-3.png",
+    "botao": "GERAR PIX",
+    "tituloExtras": "Aproveite e leve junto",
+    "garantia": "",
+    "rodape": "JT negócios digitais LTDA · CNPJ 39.692.644/0001-23",
+    "pedirWhatsapp": "obrigatorio",
+    "pedirCpf": "obrigatorio",
+    "pedirEmail": "opcional",
+    "depoisDePagar": "/finalizar-inscricao/?id={id}"
+  },
+  "tema": {
+    "fundo": "#FFFDF3",
+    "cartao": "#ffffff",
+    "texto": "#030712",
+    "textoCartao": "#030712",
+    "destaque": "#8A9785",
+    "botao": "#22a559",
+    "textoBotao": "#ffffff"
+  },
+  "email": {
+    "assunto": "Seu acesso ao Desafio Pilates em casa 50+ chegou! ✅",
+    "mensagem": "Parabéns, sua inscrição foi finalizada! Clique no botão abaixo para entrar no app do desafio. Vamos colocar a mão na massa!"
+  },
+  "acesso": {
+    "mensagem": "Parabéns, sua inscrição foi finalizada! Toque em ACESSAR O APP para entrar no desafio."
+  },
+  "app": {
+    "ativo": false
+  },
+  "utmify": {
+    "pixelId": "",
+    "scriptUtms": true
+  },
+  "meta": {
+    "pixels": []
+  },
+  "headExtra": "",
+  "agendaCron": "0 12 * * *",
+  "incluirArquivos": [
+    "pilates_app/**"
+  ]
+}

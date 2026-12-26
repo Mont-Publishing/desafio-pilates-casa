@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {"name": "desafio-pilates-casa", "runtimeExecutable": "bash", "runtimeArgs": ["-c", "cd /home/vinicius/Documentos/Ofertas/mont-publishing/desafio-pilates-casa && MODO_TESTE=1 PORT=4180 exec python3 dev_kit.py"], "port": 4180}
+  ]
+}

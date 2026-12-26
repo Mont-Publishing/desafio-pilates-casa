@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="robots" content="noindex"/>
+<title>Seu acesso</title>
+<link rel="icon" href="/favicon.png"/>
+<style>
+  :root { --fundo:#1a1a1a; --cartao:#ffffff; --texto:#ffffff; --texto-cartao:#1d1d1f; --destaque:#f5c542; --botao:#22a559; --texto-botao:#ffffff; }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--fundo); color: var(--texto); font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; line-height: 1.5; }
+  main { max-width: 560px; margin: 0 auto; padding: 28px 16px 46px; text-align: center; }
+  .logo { max-width: 200px; max-height: 70px; margin: 0 auto 10px; display: block; }
+  .selo { display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: 1.5px; color: var(--destaque);
+    border: 1px solid var(--destaque); border-radius: 99px; padding: 6px 14px; margin: 8px 0 12px; }
+  h1 { font-size: 24px; font-weight: 900; margin-bottom: 8px; }
+  p { opacity: .9; }
+  .item { background: var(--cartao); color: var(--texto-cartao); border-radius: 16px; padding: 18px 16px; margin: 14px 0; text-align: left; box-shadow: 0 12px 30px rgba(0,0,0,.25); }
+  .item b { display: block; font-size: 17px; }
+  .item small { display: block; opacity: .75; margin: 4px 0 12px; }
+  .botao { display: block; text-align: center; border-radius: 12px; padding: 15px; font-weight: 900; background: var(--botao); color: var(--texto-botao); text-decoration: none; }
+  .miudo { font-size: 13px; opacity: .8; margin-top: 18px; }
+  a.l { color: var(--destaque); font-weight: 700; }
+</style>
+<!-- kit-ofertas:inicio -->
+<script src="/_kit/oferta.js"></script>
+<script src="/_kit/kit.js"></script>
+<!-- kit-ofertas:fim -->
+</head>
+<body>
+<main id="app"><p>Carregando seu acesso...</p></main>
+<script>
+(function () {
+  var O = window.KIT_OFERTA || {}, app = document.getElementById("app");
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+  var tema = O.tema || {}, raiz = document.documentElement.style;
+  Object.keys(tema).forEach(function (k) { raiz.setProperty("--" + k.replace(/[A-Z]/g, function (m) { return "-" + m.toLowerCase(); }), tema[k]); });
+  document.title = "Seu acesso | " + (O.nome || "");
+  var token = decodeURIComponent(location.pathname.split("/").filter(Boolean)[1] || "");
+  var base = "/api/acesso/" + encodeURIComponent(token);
+  var logo = (O.checkout || {}).logo ? '<img class="logo" src="' + esc(O.checkout.logo) + '" alt=""/>' : "";
+  var suporte = O.suporte ? '<p class="miudo">Precisa de ajuda? <a class="l" href="mailto:' + esc(O.suporte) + '">' + esc(O.suporte) + "</a></p>" : "";
+  fetch(base, { cache: "no-store" }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); }).then(function (res) {
+    if (!res.ok) { app.innerHTML = logo + "<h1>Acesso não encontrado</h1><p>Confira o link que enviamos para você.</p>" + suporte; return; }
+    if (res.j.app) { location.replace(res.j.app); return; }  // oferta com app: o acesso fica lá
+    var d = res.j, h = logo + '<p class="selo">PAGAMENTO CONFIRMADO ✓</p><h1>Tudo pronto, ' + esc(d.nome.split(" ")[0]) + "!</h1>" +
+      "<p>" + ((O.acesso || {}).mensagem ? esc(O.acesso.mensagem) : "Seu acesso está liberado." + (d.canal === "whatsapp" ? " Também enviamos este link no seu <b>WhatsApp</b>." : d.email ? " Também enviamos este link para <b>" + esc(d.email) + "</b>." : "")) + "</p>";
+    d.itens.forEach(function (it) {
+      h += '<div class="item"><b>' + esc(it.nome) + "</b>" + (it.descricao ? "<small>" + esc(it.descricao) + "</small>" : "<small></small>") +
+        '<a class="botao" href="' + base + "/item/" + encodeURIComponent(it.id) + '"' + (it.tipo === "link" ? ' target="_blank" rel="noopener"' : "") + ">" + esc(it.rotulo) + " →</a></div>";
+    });
+    app.innerHTML = h + '<p class="miudo">Guarde este link: ele é o seu acesso.</p>' + suporte;
+  }).catch(function () { app.innerHTML = "<p>Não deu para abrir agora. Atualize a página.</p>" + suporte; });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="robots" content="noindex"/>
+<title>Pagamento</title>
+<link rel="icon" href="/favicon.png"/>
+<style>
+  :root { --fundo:#1a1a1a; --cartao:#ffffff; --texto:#ffffff; --texto-cartao:#1d1d1f; --destaque:#f5c542; --botao:#22a559; --texto-botao:#ffffff; }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--fundo); color: var(--texto); font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; line-height: 1.45; }
+  main { max-width: 560px; margin: 0 auto; padding: 22px 16px 46px; text-align: center; }
+  .logo { max-width: 200px; max-height: 70px; margin: 0 auto 10px; display: block; }
+  h1 { font-size: 22px; font-weight: 900; margin: 4px 0 6px; }
+  .sub { opacity: .85; font-size: 15px; margin-bottom: 14px; }
+  .selo { display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: 1.5px; color: var(--destaque);
+    border: 1px solid var(--destaque); border-radius: 99px; padding: 6px 14px; margin-bottom: 12px; }
+  .cartao { background: var(--cartao); color: var(--texto-cartao); border-radius: 16px; padding: 18px 16px; margin: 14px 0; text-align: left;
+    box-shadow: 0 12px 30px rgba(0,0,0,.25); }
+  .produto { display: flex; gap: 14px; align-items: center; }
+  .produto img { width: 84px; height: 84px; object-fit: cover; border-radius: 10px; flex: none; }
+  .produto b { display: block; font-size: 17px; }
+  .produto small { display: block; opacity: .75; font-size: 13px; margin-top: 2px; }
+  .preco { margin-top: 6px; font-weight: 900; font-size: 20px; }
+  .preco s { opacity: .55; font-weight: 600; font-size: 14px; margin-right: 6px; }
+  label { display: block; font-weight: 800; font-size: 14px; margin: 12px 0 6px; }
+  input[type=text], input[type=email], input[type=tel] { width: 100%; padding: 14px; font-size: 16px; border-radius: 10px;
+    border: 2px solid #d6d6d6; background: #fff; color: #1d1d1f; font-family: inherit; }
+  input:focus { outline: none; border-color: var(--destaque); }
+  .extra { display: flex; gap: 12px; align-items: flex-start; padding: 13px 12px; border-radius: 12px; cursor: pointer; margin: 10px 0 0;
+    border: 2px dashed var(--destaque); background: rgba(0,0,0,.03); font-weight: 400; font-size: 14px; }
+  .extra.marcado { border-style: solid; background: rgba(0,0,0,.06); }
+  .extra input { width: 22px; height: 22px; flex: none; margin-top: 2px; accent-color: var(--botao); }
+  .extra b { display: block; font-size: 15px; }
+  .extra small { display: block; opacity: .8; font-size: 13px; margin-top: 2px; }
+  .extra img { width: 54px; height: 54px; object-fit: cover; border-radius: 8px; flex: none; }
+  .extra .valor { margin-left: auto; white-space: nowrap; font-weight: 900; }
+  .total { display: flex; justify-content: space-between; align-items: baseline; margin-top: 16px; padding-top: 12px;
+    border-top: 1px solid rgba(0,0,0,.12); font-weight: 800; }
+  .total strong { font-size: 26px; }
+  .botao { display: block; width: 100%; border: 0; border-radius: 14px; padding: 18px 16px; font-size: 17px; font-weight: 900;
+    background: var(--botao); color: var(--texto-botao); cursor: pointer; text-transform: uppercase; letter-spacing: .3px;
+    box-shadow: 0 6px 18px rgba(0,0,0,.25); font-family: inherit; }
+  .botao:disabled { opacity: .55; cursor: default; }
+  .botao.sec { background: transparent; border: 2px solid var(--destaque); color: var(--destaque); box-shadow: none; }
+  .erro { color: #c62828; font-weight: 700; font-size: 14px; margin-top: 10px; }
+  .miudo { font-size: 13px; opacity: .8; margin-top: 12px; }
+  .link { background: none; border: 0; color: var(--destaque); text-decoration: underline; font-weight: 700; cursor: pointer; font-size: 14px; margin-top: 14px; font-family: inherit; }
+  .qr { background: #fff; border-radius: 14px; padding: 12px; width: 260px; max-width: 100%; display: block; margin: 6px auto 10px; }
+  textarea { width: 100%; height: 74px; resize: none; font-family: monospace; font-size: 12px; padding: 10px; border-radius: 10px;
+    border: 2px solid #d6d6d6; word-break: break-all; }
+  ol { padding-left: 20px; margin-top: 10px; font-size: 15px; }
+  .aguardando { display: flex; gap: 10px; align-items: center; justify-content: center; font-weight: 800; color: var(--destaque); margin: 14px 0; }
+  .aguardando i { width: 16px; height: 16px; border-radius: 50%; border: 3px solid var(--destaque); border-right-color: transparent;
+    animation: gira 1s linear infinite; display: inline-block; }
+  @keyframes gira { to { transform: rotate(360deg); } }
+  [hidden] { display: none !important; }
+</style>
+<!-- kit-ofertas:inicio -->
+<script src="/_kit/oferta.js"></script>
+<script src="/_kit/kit.js"></script>
+<!-- kit-ofertas:fim -->
+</head>
+<body>
+<main>
+  <img class="logo" id="logo" alt="" hidden/>
+  <p id="carregando">Carregando...</p>
+
+  <section id="formulario" hidden>
+    <p class="selo" id="selo">PAGAMENTO SEGURO</p>
+    <h1 id="titulo"></h1>
+    <p class="sub" id="subtitulo"></p>
+    <div class="cartao">
+      <div class="produto">
+        <img id="prod-img" alt="" hidden/>
+        <div><b id="prod-nome"></b><small id="prod-desc"></small><div class="preco"><s id="prod-de" hidden></s><span id="prod-preco"></span></div></div>
+      </div>
+    </div>
+    <form class="cartao" id="form" novalidate>
+      <label for="nome">Nome completo</label>
+      <input type="text" id="nome" autocomplete="name" placeholder="Seu nome"/>
+      <div id="bloco-email"><label for="email">E-mail <span id="email-opc">(opcional)</span></label>
+        <input type="email" id="email" inputmode="email" autocomplete="email" placeholder="voce@email.com"/></div>
+      <div id="bloco-whats"><label for="whatsapp">WhatsApp <span id="whats-opc">(opcional)</span></label>
+        <input type="tel" id="whatsapp" inputmode="tel" autocomplete="tel" placeholder="(11) 99999-9999"/></div>
+      <div id="bloco-cpf"><label for="cpf">CPF <span id="cpf-opc">(opcional)</span></label>
+        <input type="tel" id="cpf" inputmode="numeric" placeholder="000.000.000-00"/></div>
+      <div id="extras"></div>
+      <div class="total"><span>Total</span><strong id="total"></strong></div>
+      <p class="erro" id="erro" role="alert" hidden></p>
+    </form>
+    <button class="botao" id="gerar" form="form" type="submit">GERAR PIX</button>
+    <p class="miudo" id="garantia"></p>
+  </section>
+
+  <section id="pix" hidden>
+    <p class="selo">PAGAMENTO VIA PIX</p>
+    <h1>Pague <span id="pix-valor"></span> para liberar seu acesso</h1>
+    <img class="qr" id="pix-qr" alt="QR Code do Pix"/>
+    <div class="cartao">
+      <label for="pix-codigo" style="margin-top:0">Pix copia e cola</label>
+      <textarea id="pix-codigo" readonly></textarea>
+      <ol>
+        <li>Abra o app do seu banco e escolha <b>Pix</b>.</li>
+        <li>Escaneie o QR Code ou use o <b>Pix copia e cola</b>.</li>
+        <li>Confirme o pagamento. Esta página libera seu acesso sozinha.</li>
+      </ol>
+    </div>
+    <button class="botao" id="copiar" type="button">COPIAR CÓDIGO PIX</button>
+    <div class="aguardando" id="aguardando" role="status"><i aria-hidden="true"></i> Aguardando pagamento...</div>
+    <p id="expirado" hidden>Esse Pix expirou. <button class="link" id="novo" type="button">Gerar um novo Pix</button></p>
+    <p class="miudo" id="pix-email"></p>
+    <button class="link" id="voltar" type="button">Alterar meus dados</button>
+    <p id="teste" hidden style="margin-top:16px"><button class="botao sec" id="simular" type="button">SIMULAR PAGAMENTO (TESTE)</button></p>
+  </section>
+
+  <p class="miudo" id="suporte" hidden></p>
+  <p class="miudo" id="rodape"></p>
+</main>
+<script>
+(function () {
+  var O = window.KIT_OFERTA, $ = function (i) { return document.getElementById(i); };
+  var CK = O.checkout || {}, chave = "kit_pedido_" + O.slug, id = "", timer = null, enviando = false;
+  var brl = function (c) { return (c / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" }); };
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+
+  var tema = O.tema || {}, raiz = document.documentElement.style;
+  Object.keys(tema).forEach(function (k) { raiz.setProperty("--" + k.replace(/[A-Z]/g, function (m) { return "-" + m.toLowerCase(); }), tema[k]); });
+  document.title = "Pagamento | " + O.nome;
+  if (CK.logo) { $("logo").src = CK.logo; $("logo").hidden = false; }
+  $("titulo").textContent = CK.titulo || O.nome;
+  $("subtitulo").textContent = CK.subtitulo || "Preencha seus dados para receber o acesso no seu e-mail.";
+  if (CK.selo) $("selo").textContent = CK.selo;
+  // Preço alternativo do principal: /pagamento?preco=back (ex.: página de última chance)
+  var P = Object.assign({}, O.produto), chavePreco = "";
+  function usarPreco(k) {
+    var alt = (O.produto.precosAlternativos || {})[k];
+    chavePreco = alt ? k : ""; P.preco = alt || O.produto.preco;
+    if (alt) { P.precoDe = P.precoDe || O.produto.preco; }
+    $("prod-preco").textContent = brl(P.preco);
+    if (P.precoDe) { $("prod-de").textContent = brl(P.precoDe); $("prod-de").hidden = false; }
+  }
+  $("prod-nome").textContent = P.nome; $("prod-desc").textContent = P.descricao || "";
+  usarPreco(new URLSearchParams(location.search).get("preco"));
+  if (P.imagem) { $("prod-img").src = P.imagem; $("prod-img").hidden = false; }
+  $("gerar").textContent = CK.botao || "GERAR PIX";
+  // "email": {"ativo": false}: nada é enviado; a pessoa entra no app logo depois de pagar.
+  var semEnvio = O.canalAcesso !== "whatsapp" && O.emailAtivo === false;
+  $("garantia").textContent = CK.garantia || "🔒 Pagamento único via Pix • Acesso imediato " + (semEnvio ? "ao app" : "no seu " + (O.canalAcesso === "whatsapp" ? "WhatsApp" : "e-mail"));
+  $("rodape").textContent = CK.rodape || "";
+  if (O.suporte) { $("suporte").innerHTML = 'Precisa de ajuda? <a class="link" href="mailto:' + esc(O.suporte) + '">' + esc(O.suporte) + "</a>"; $("suporte").hidden = false; }
+  var canal = O.canalAcesso === "whatsapp" ? "whatsapp" : "email", cpf = CK.pedirCpf || "nao";
+  var mail = canal === "email" ? "obrigatorio" : (CK.pedirEmail || "nao");
+  var whats = canal === "whatsapp" ? "obrigatorio" : (CK.pedirWhatsapp || "opcional");
+  $("bloco-email").hidden = mail === "nao"; $("email-opc").hidden = mail === "obrigatorio";
+  if (!CK.subtitulo) $("subtitulo").textContent = semEnvio ? "Preencha seus dados para liberar o seu acesso ao app." : "Preencha seus dados para receber o acesso " + (canal === "whatsapp" ? "no seu WhatsApp." : "no seu e-mail.");
+  $("bloco-whats").hidden = whats === "nao"; $("whats-opc").hidden = whats === "obrigatorio";
+  $("bloco-cpf").hidden = cpf === "nao"; $("cpf-opc").hidden = cpf === "obrigatorio";
+
+  (O.extras || []).forEach(function (x, i) {
+    var l = document.createElement("label");
+    l.className = "extra"; l.id = "extra-" + i;
+    l.innerHTML = '<input type="checkbox" value="' + esc(x.id) + '"/>' + (x.imagem ? '<img src="' + esc(x.imagem) + '" alt=""/>' : "") +
+      "<span><b>" + esc(x.nome) + "</b><small>" + esc(x.descricao || "") + '</small></span><span class="valor">+ ' + brl(x.preco) + "</span>";
+    l.querySelector("input").addEventListener("change", function () { pacote(x, this.checked); total(); });
+    $("extras").appendChild(l);
+  });
+  if ((O.extras || []).length) {
+    var t = document.createElement("label"); t.textContent = CK.tituloExtras || "Aproveite e leve junto";
+    $("extras").insertBefore(t, $("extras").firstChild);
+  }
+  // Pacote ("inclui"): marcar o pacote desmarca os itens dele; marcar um item dele desmarca o pacote.
+  function pacote(x, on) {
+    if (!on) return;
+    (O.extras || []).forEach(function (y) {
+      var outro = document.querySelector('.extra input[value="' + CSS.escape(y.id) + '"]');
+      if (outro && y.id !== x.id && ((x.inclui || []).indexOf(y.id) >= 0 || (y.inclui || []).indexOf(x.id) >= 0)) outro.checked = false;
+    });
+  }
+  function escolhidos() { return [].map.call(document.querySelectorAll(".extra input:checked"), function (i) { return i.value; }); }
+  function total() {
+    var soma = P.preco;
+    (O.extras || []).forEach(function (x, i) { var on = escolhidos().indexOf(x.id) >= 0; if (on) soma += x.preco; $("extra-" + i).classList.toggle("marcado", on); });
+    $("total").textContent = brl(soma);
+  }
+
+  function mostrar(s) { ["carregando", "formulario", "pix"].forEach(function (x) { $(x).hidden = x !== s; }); window.scrollTo({ top: 0 }); }
+  function erro(m) { $("erro").textContent = m; $("erro").hidden = !m; }
+  function irAcesso(token, valor, destino) {
+    if (valor) KIT.evento("Purchase", { value: valor / 100, currency: "BRL", content_type: "product" }, id);
+    // Com app de membros, o servidor manda o link pessoal do app; sem app, a página /acesso/<token>.
+    var url = /^\/[^\/]/.test(destino || "") ? destino : "/acesso/" + encodeURIComponent(token);
+    setTimeout(function () { location.replace(url); }, valor ? 400 : 0);
+  }
+  async function api(m, url, corpo) {
+    var r = await fetch(url, { method: m, cache: "no-store", headers: corpo ? { "Content-Type": "application/json" } : {}, body: corpo ? JSON.stringify(corpo) : undefined });
+    var j = await r.json().catch(function () { return {}; });
+    if (!r.ok) { var e = new Error(j.erro || "Não foi possível continuar. Tente de novo."); e.status = r.status; throw e; }
+    return j;
+  }
+
+  async function gerar(ev) {
+    if (ev) ev.preventDefault();
+    if (enviando) return;
+    erro("");
+    var dados = { id: id, nome: $("nome").value.trim(), email: mail === "nao" ? "" : $("email").value.trim(), whatsapp: whats === "nao" ? "" : $("whatsapp").value, cpf: $("cpf").value, extras: escolhidos(), preco: chavePreco, utm: KIT.utm(), meta: KIT.meta() };
+    var digitos = dados.whatsapp.replace(/\D/g, "");
+    if (dados.nome.length < 2) return erro("Digite seu nome."), $("nome").focus();
+    if ((mail === "obrigatorio" || dados.email) && !/^[^@\s]+@[^@\s]+\.[a-zA-Z]{2,}$/.test(dados.email)) return erro("Digite um e-mail válido."), $("email").focus();
+    if ((whats === "obrigatorio" || digitos) && (digitos.replace(/^55(?=\d{10,11}$)/, "").length < 10 || digitos.length > 13)) return erro("Digite seu WhatsApp com DDD."), $("whatsapp").focus();
+    if (cpf === "obrigatorio" && dados.cpf.replace(/\D/g, "").length !== 11) return erro("Digite um CPF válido.");
+    enviando = true; $("gerar").disabled = true; $("gerar").textContent = "GERANDO SEU PIX...";
+    try {
+      var r = await api("POST", "/api/pix", dados);
+      id = r.id; try { localStorage.setItem(chave, id); localStorage.setItem("kit_dados", JSON.stringify({ nome: dados.nome, email: dados.email, whatsapp: dados.whatsapp })); } catch (e) {}
+      if (r.pago) return irAcesso(r.token, 0, r.destino);
+      KIT.evento("AddPaymentInfo", { value: r.pix.valor / 100, currency: "BRL" }, "api-" + id);
+      mostrarPix(r.pix, dados.email, dados.whatsapp);
+    } catch (e) { erro(e.message); }
+    finally { enviando = false; $("gerar").disabled = false; $("gerar").textContent = CK.botao || "GERAR PIX"; }
+  }
+  function mostrarPix(p, email, fone) {
+    $("pix-valor").textContent = brl(p.valor); $("pix-qr").src = p.qrCodeImage; $("pix-codigo").value = p.brCode;
+    var destino = canal === "whatsapp" ? (fone ? "seu WhatsApp" : "") : email;
+    $("pix-email").innerHTML = semEnvio ? "Assim que o pagamento cair, esta página abre o seu acesso ao app." :
+      destino ? "O acesso também será enviado para <b>" + esc(destino) + "</b>." : "";
+    $("expirado").hidden = true; $("aguardando").hidden = false;
+    mostrar("pix"); vigiar();
+  }
+  function vigiar() {
+    clearTimeout(timer); var n = 0;
+    (async function checar() {
+      try {
+        var s = await api("GET", "/api/pix/status?id=" + encodeURIComponent(id));
+        if (s.pago) return irAcesso(s.token, s.valor, s.destino);
+        if (s.expirado) { $("aguardando").hidden = true; $("expirado").hidden = false; return; }
+      } catch (e) {}
+      n++; timer = setTimeout(checar, n < 100 ? 3000 : 8000);
+    })();
+  }
+
+  $("form").addEventListener("submit", gerar);
+  $("novo").addEventListener("click", function () { gerar(); });
+  $("voltar").addEventListener("click", function () { clearTimeout(timer); mostrar("formulario"); });
+  $("copiar").addEventListener("click", async function () {
+    var b = this; try { await navigator.clipboard.writeText($("pix-codigo").value); } catch (e) { $("pix-codigo").select(); document.execCommand("copy"); }
+    b.textContent = "CÓDIGO COPIADO ✓"; setTimeout(function () { b.textContent = "COPIAR CÓDIGO PIX"; }, 2500);
+  });
+  $("simular").addEventListener("click", async function () {
+    try { var r = await api("POST", "/api/dev/pagar?id=" + encodeURIComponent(id)); irAcesso(r.token, r.valor, r.destino); } catch (e) { alert(e.message); }
+  });
+  document.addEventListener("visibilitychange", function () { if (!document.hidden && !$("pix").hidden) vigiar(); });
+
+  (async function iniciar() {
+    var q = new URLSearchParams(location.search), salvos = {};
+    try { salvos = JSON.parse(localStorage.getItem("kit_dados") || "{}"); id = localStorage.getItem(chave) || ""; } catch (e) {}
+    if (/^[0-9a-f-]{36}$/.test(q.get("id") || "")) id = q.get("id");  // link do WhatsApp / parceiro
+    $("nome").value = q.get("nome") || salvos.nome || ""; $("email").value = q.get("email") || salvos.email || "";
+    $("whatsapp").value = q.get("whatsapp") || salvos.whatsapp || "";
+    (q.get("extras") || "").split(",").forEach(function (x) { var i = document.querySelector('.extra input[value="' + CSS.escape(x) + '"]'); if (i) i.checked = true; });
+    total();
+    if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) $("teste").hidden = false;
+    if (id) {
+      try {
+        var p = await api("GET", "/api/pedido?id=" + encodeURIComponent(id));
+        if (p.status === "pago") { id = ""; localStorage.removeItem(chave); }
+        else {
+          if (!$("nome").value) $("nome").value = p.nome || ""; if (!$("email").value) $("email").value = p.email || "";
+          if (!$("whatsapp").value) $("whatsapp").value = (p.whatsapp || "").replace(/^55/, "");
+          (p.itens || []).forEach(function (x) { var i = document.querySelector('.extra input[value="' + CSS.escape(x) + '"]'); if (i) i.checked = true; });
+          if (p.preco && !q.get("preco")) usarPreco(p.preco);  // link do parceiro reabre com o mesmo preço
+          total();
+          if (p.pix) return mostrarPix(p.pix, p.email, p.whatsapp);
+        }
+      } catch (e) { id = ""; }
+    }
+    KIT.evento("InitiateCheckout", { currency: "BRL", value: P.preco / 100 });
+    mostrar("formulario");
+  })();
+})();
+</script>
+</body>
+</html>

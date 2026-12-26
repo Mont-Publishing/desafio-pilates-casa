@@ -1,0 +1,85 @@
+{
+  "framework": null,
+  "buildCommand": "",
+  "outputDirectory": "site",
+  "functions": {
+    "api/index.py": {
+      "includeFiles": "{oferta_kit/**,entregas/**,oferta.json,oferta_ext.py,pilates_app/**}",
+      "maxDuration": 30
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/:rota*",
+      "destination": "/api/index?__rota=:rota*"
+    },
+    {
+      "source": "/pagamento",
+      "destination": "/_kit/pagamento.html"
+    },
+    {
+      "source": "/pagamento/",
+      "destination": "/_kit/pagamento.html"
+    },
+    {
+      "source": "/acesso/:token",
+      "destination": "/_kit/acesso.html"
+    },
+    {
+      "source": "/app",
+      "destination": "/_kit/app/index.html"
+    },
+    {
+      "source": "/app/",
+      "destination": "/_kit/app/index.html"
+    },
+    {
+      "source": "/app/login",
+      "destination": "/_kit/app/login.html"
+    },
+    {
+      "source": "/app/login/",
+      "destination": "/_kit/app/login.html"
+    },
+    {
+      "source": "/",
+      "missing": [
+        {
+          "type": "host",
+          "value": "app\\..*"
+        }
+      ],
+      "destination": "/quiz/index.html"
+    },
+    {
+      "source": "/bio",
+      "destination": "/bio/index.html"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "app\\..*"
+        }
+      ],
+      "destination": "/app-pilates.html"
+    },
+    {
+      "source": "/:caminho*",
+      "has": [
+        {
+          "type": "host",
+          "value": "app\\..*"
+        }
+      ],
+      "destination": "/app-pilates.html"
+    }
+  ],
+  "crons": [
+    {
+      "path": "/api/cron/recuperacao",
+      "schedule": "0 12 * * *"
+    }
+  ]
+}

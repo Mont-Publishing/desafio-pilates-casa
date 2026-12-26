@@ -1,0 +1,825 @@
+{
+ "id": 131022,
+ "hash": "jQWpa9",
+ "title": "Desafio  50+ BIO",
+ "slug": "desafio-50-bio",
+ "description": "",
+ "domain": "bio.laystrancoso.com",
+ "origin": "R2",
+ "status": 1,
+ "steps": [
+  {
+   "id": "K4Oofq",
+   "title": "MiniVSL + oferta",
+   "layers": [
+    {
+     "id": "d04iYu",
+     "title": "Texto",
+     "icon": "text",
+     "type": "text",
+     "design": {
+      "basis": 100
+     },
+     "content": {
+      "text": "<h3 class=\"ql-align-center\"><strong style=\"background-color: inherit; color: rgb(148, 126, 164);\">MELHORE&nbsp;AS&nbsp;DORES</strong><strong style=\"background-color: inherit; color: rgb(138, 151, 133);\">&nbsp;E&nbsp;EMAGREÇA&nbsp;ATÉ&nbsp;2KG&nbsp;EM&nbsp;APENAS&nbsp;7&nbsp;DIAS</strong></h3><h3 class=\"ql-align-center\"></h3><p class=\"ql-align-center\"><span style=\"color: rgb(3, 7, 18);\">Desafio&nbsp;de&nbsp;</span><strong style=\"color: rgb(3, 7, 18);\">pilates&nbsp;em&nbsp;casa</strong><span style=\"color: rgb(3, 7, 18);\">&nbsp;para&nbsp;mulheres&nbsp;com&nbsp;</span><strong style=\"color: rgb(3, 7, 18);\">mais&nbsp;de&nbsp;50&nbsp;anos</strong></p><h3 class=\"ql-align-center\"><strong style=\"color: rgb(59, 130, 246);\">&nbsp;</strong></h3><h3 class=\"ql-align-center\"><strong style=\"color: rgb(245, 245, 244); background-color: rgb(245, 158, 11);\">&nbsp;&nbsp;</strong></h3>",
+      "id": "DSn16F",
+      "name": "GUElvj"
+     },
+     "step": "K4Oofq"
+    },
+    {
+     "id": "98B1BM",
+     "title": "Imagem",
+     "icon": "image",
+     "type": "image",
+     "design": {
+      "basis": "87",
+      "horizontalAlign": "mx-auto"
+     },
+     "content": {
+      "id": "jT8N0q",
+      "image": {
+       "src": "https://media.inlead.cloud/uploads/1310/2026-05-05/WyDE6-copia-de-copia-de-copia-de-copia-de-copia-de-dia-01.png",
+       "type": "image",
+       "width": 1080,
+       "height": 1080
+      },
+      "name": "7yzk07"
+     },
+     "data-type": "image",
+     "step": "K4Oofq"
+    },
+    {
+     "id": "1ljDCL",
+     "title": "Botão",
+     "icon": "rectangleWide",
+     "type": "button",
+     "design": {
+      "style": "theme",
+      "basis": 100,
+      "pulse": true
+     },
+     "content": {
+      "name": "jAbysF",
+      "type": "redirect",
+      "label": "CLIQUE AQUI PRA PARTICIPAR",
+      "destination": "https://pay.onprofit.com.br/hjgVEN8l?off=Ccspdw",
+      "pulse": false,
+      "target": false,
+      "id": "wym879"
+     },
+     "effects": {
+      "starts": 0
+     },
+     "roles": [],
+     "step": "K4Oofq"
+    },
+    {
+     "id": "vYnQV6",
+     "title": "Texto",
+     "icon": "text",
+     "type": "text",
+     "design": [],
+     "content": {
+      "text": "<p class=\"ql-align-center\"><span class=\"ql-size-small\" style=\"background-color: rgb(250, 204, 21); color: rgb(9, 9, 11);\">Próxima&nbsp;turma  </span><strong class=\"ql-size-small\" style=\"background-color: rgb(250, 204, 21); color: rgb(9, 9, 11);\">04/01/27</strong></p>",
+      "id": "DAgdZK",
+      "name": "SCsruQ"
+     },
+     "effects": {
+      "starts": 0
+     },
+     "step": "K4Oofq"
+    },
+    {
+     "id": "lnoB0p",
+     "title": "Espaço",
+     "icon": "arrowsV",
+     "type": "clear",
+     "design": [],
+     "content": {
+      "clear": "h-[1rem]",
+      "id": "ppmYSP",
+      "name": "YbivYk"
+     },
+     "effects": {
+      "starts": 0
+     },
+     "step": "K4Oofq"
+    },
+    {
+     "id": "zYjCM0",
+     "title": "Texto",
+     "icon": "text",
+     "type": "text",
+     "design": {
+      "basis": 100
+     },
+     "content": {
+      "text": "<h2 class=\"ql-align-center\"><strong style=\"color: rgb(148, 126, 164); background-color: inherit;\">Veja&nbsp;o&nbsp;que&nbsp;as&nbsp;nossas&nbsp;alunas&nbsp;falam:</strong></h2>",
+      "id": "jb3vH7",
+      "name": "AuVBgh"
+     },
+     "effects": {
+      "starts": 0
+     },
+     "step": "K4Oofq"
+    },
+    {
+     "id": "XxK9az",
+     "title": "Espaço",
+     "icon": "arrowsV",
+     "type": "clear",
+     "design": [],
+     "content": {
+      "clear": "h-[1rem]",
+      "id": "s7YRDF",
+      "name": "fHgygj"
+     },
+     "effects": {
+      "starts": 0
+     },
+     "step": "K4Oofq"
+    },
+    {
+     "id": "8TONcP",
+     "title": "Depoimentos",
+     "icon": "quoteRight",
+     "type": "quotes",
+     "design": {
+      "basis": "100",
+      "horizontalAlign": "mx-auto"
+     },
+     "content": {
+      "quotes": [
+       {
+        "id": "KTT1aH",
+        "text": "Eu amei as aulas, são fáceis e funcionam muito. A professora é nota 10, minha dor do ciático sumiu.",
+        "activity": "10/04/2025",
+        "name": "Camila.kashioto",
+        "rate": 5,
+        "chosen": false,
+        "selected": false,
+        "image": {
+         "type": "image",
+         "src": "https://media.inlead.cloud/uploads/1310/2026-04-10/8t8tF-8a07a2961bea46f36ea68580474be821.jpg",
+         "width": 474,
+         "height": 631
+        }
+       },
+       {
+        "id": "XiVdGX",
+        "text": "Tenho 62 anos e minha dor na coluna estava terrível. Em uma semana a dor sumiu e perdi 4kg",
+        "activity": "02/05/2025",
+        "name": "Barbara_89",
+        "rate": 5,
+        "chosen": false,
+        "selected": false,
+        "image": {
+         "type": "image",
+         "src": "https://media.inlead.cloud/uploads/1310/2026-04-10/4wGTZ-images-35.jpg",
+         "width": 225,
+         "height": 225
+        }
+       },
+       {
+        "id": "UwxYhL",
+        "text": "Gostaria de agradecer a professora, tenho 65 anos com artrose, hérnia de disco e dor joelho. Perdi 3kg tbm, em uma semana sou outra mulher.",
+        "activity": "29/08/2025",
+        "name": "Marcinha.rocha",
+        "rate": 5,
+        "chosen": false,
+        "selected": false,
+        "image": {
+         "type": "image",
+         "src": "https://media.inlead.cloud/uploads/1310/2026-04-10/HllQs-images-34.jpg",
+         "width": 194,
+         "height": 259
+        }
+       }
+      ],
+      "id": "XfAHNH",
+      "name": "rRVLtd",
+      "layout": "list"
+     },
+     "effects": {
+      "starts": 0
+     },
+     "step": "K4Oofq"
+    },
+    {
+     "id": "xOSw17",
+     "title": "Espaço",
+     "icon": "arrowsV",
+     "type": "clear",
+     "design": [],
+     "content": {
+      "clear": "h-[1rem]",
+      "id": "QyX8Zu",
+      "name": "WoW8tH"
+     },
+     "effects": {
+      "starts": 0
+     },
+     "step": "K4Oofq"
+    },
+    {
+     "id": "WvYPOJ",
+     "title": "Preço",
+     "icon": "usdCircle",
+     "type": "price",
+     "design": {
+      "style": "theme",
+      "basis": "74",
+      "layout": "horizontal",
+      "horizontalAlign": "mx-auto"
+     },
+     "content": {
+      "title": "<p><strong style=\"color: rgb(220, 38, 38);\">DE&nbsp;<s>R$97,00&nbsp;</s>&nbsp;</strong></p>",
+      "value": "R$29,90",
+      "before": "60%OFF",
+      "after": "à vista",
+      "redirect": true,
+      "id": "DO48RV",
+      "name": "tqej6F",
+      "featured": "ÚLTIMAS VAGAS OFERTA",
+      "type": null
+     },
+     "effects": {
+      "starts": 0
+     },
+     "step": "K4Oofq"
+    },
+    {
+     "id": "OmDgzk",
+     "title": "Espaço",
+     "icon": "arrowsV",
+     "type": "clear",
+     "design": [],
+     "content": {
+      "clear": "h-[1rem]",
+      "id": "EWNiD7",
+      "name": "iGOOAp"
+     },
+     "effects": {
+      "starts": 0
+     },
+     "step": "K4Oofq"
+    },
+    {
+     "id": "HCoLYC",
+     "title": "Botão",
+     "icon": "rectangleWide",
+     "type": "button",
+     "design": {
+      "style": "theme",
+      "basis": 100,
+      "pulse": true
+     },
+     "content": {
+      "name": "JCPthk",
+      "type": "redirect",
+      "label": "CLIQUE AQUI PRA PARTICIPAR",
+      "destination": "https://pay.onprofit.com.br/hjgVEN8l?off=Ccspdw",
+      "pulse": false,
+      "target": false,
+      "id": "ubY5qa"
+     },
+     "effects": {
+      "starts": 0
+     },
+     "roles": [],
+     "step": "K4Oofq"
+    },
+    {
+     "id": "iEP7qt",
+     "title": "Texto",
+     "icon": "text",
+     "type": "text",
+     "design": [],
+     "content": {
+      "text": "<p class=\"ql-align-center\"><span class=\"ql-size-small\" style=\"background-color: rgb(250, 204, 21); color: rgb(9, 9, 11);\">Próxima&nbsp;turma &nbsp; </span><strong class=\"ql-size-small\" style=\"background-color: rgb(250, 204, 21); color: rgb(9, 9, 11);\">04/01/27</strong></p>",
+      "id": "U74RrI",
+      "name": "enx3g8"
+     },
+     "effects": {
+      "starts": 0
+     },
+     "step": "K4Oofq"
+    },
+    {
+     "id": "jDNZ2f",
+     "title": "Texto",
+     "icon": "text",
+     "type": "text",
+     "design": [],
+     "content": {
+      "text": "<h2 class=\"ql-align-center\"><strong style=\"background-color: inherit; color: rgb(148, 126, 164);\">Veja&nbsp;tudo&nbsp;que&nbsp;você&nbsp;vai&nbsp;receber:</strong></h2>",
+      "id": "FbiRRI",
+      "name": "9IhILi"
+     },
+     "effects": {
+      "starts": 0
+     },
+     "step": "K4Oofq"
+    },
+    {
+     "id": "YVGbAp",
+     "title": "Imagem",
+     "icon": "image",
+     "type": "image",
+     "design": [],
+     "content": {
+      "image": {
+       "src": "https://media.inlead.cloud/uploads/1310/2026-04-24/u6Jgf-copia-de-copia-de-copia-de-copia-de-copia-de-copia-de-design-sem-nome-3.png",
+       "type": "image",
+       "width": 700,
+       "height": 400
+      },
+      "id": "cRuBOe",
+      "name": "FmpTOs"
+     },
+     "effects": {
+      "starts": 0
+     },
+     "step": "K4Oofq"
+    },
+    {
+     "id": "vhE47z",
+     "title": "Texto",
+     "icon": "text",
+     "type": "text",
+     "design": {
+      "basis": 100
+     },
+     "content": {
+      "text": "<p><span style=\"color: rgb(9, 9, 11);\">✅️&nbsp;5&nbsp;</span><strong style=\"color: rgb(9, 9, 11);\">Aulas&nbsp;AO&nbsp;VIVO</strong><span style=\"color: rgb(9, 9, 11);\">&nbsp;&nbsp;de&nbsp;seg&nbsp;a&nbsp;sex,&nbsp;</span><u style=\"color: rgb(9, 9, 11);\">direto&nbsp;no&nbsp;seu&nbsp;whatsapp.</u></p><p><span style=\"color: rgb(9, 9, 11);\">✅️&nbsp;</span><strong style=\"color: rgb(9, 9, 11);\">Gravação&nbsp;das&nbsp;aulas</strong><span style=\"color: rgb(9, 9, 11);\">&nbsp;pra&nbsp;você&nbsp;fazer&nbsp;quando&nbsp;quiser&nbsp;durante&nbsp;12&nbsp;meses.</span></p><p><span style=\"color: rgb(9, 9, 11);\">✅️&nbsp;</span><strong style=\"color: rgb(9, 9, 11);\">Grupo&nbsp;de&nbsp;apoio</strong><span style=\"color: rgb(9, 9, 11);\">&nbsp;e&nbsp;motivação&nbsp;no&nbsp;whatsapp.</span></p><p><span style=\"color: rgb(9, 9, 11);\">✅️&nbsp;</span><strong style=\"color: rgb(9, 9, 11);\">Guia&nbsp;de&nbsp;compras</strong><span style=\"color: rgb(9, 9, 11);\">&nbsp;para&nbsp;saber&nbsp;o&nbsp;que&nbsp;comprar&nbsp;e&nbsp;como&nbsp;economizar&nbsp;no&nbsp;mercado.</span><strong style=\"color: rgb(9, 9, 11);\">&nbsp;</strong></p>",
+      "id": "GbxtcA",
+      "name": "GtDl3K"
+     },
+     "effects": {
+      "starts": 0
+     },
+     "step": "K4Oofq"
+    },
+    {
+     "id": "xoIpKd",
+     "title": "Espaço",
+     "icon": "arrowsV",
+     "type": "clear",
+     "design": [],
+     "content": {
+      "clear": "h-[1rem]",
+      "id": "1tjz2Q",
+      "name": "UU926N"
+     },
+     "effects": {
+      "starts": 0
+     },
+     "step": "K4Oofq"
+    },
+    {
+     "id": "uqHDJM",
+     "title": "Botão",
+     "icon": "rectangleWide",
+     "type": "button",
+     "design": {
+      "style": "theme",
+      "basis": 100,
+      "pulse": true
+     },
+     "content": {
+      "name": "CUcgi5",
+      "type": "redirect",
+      "label": "CLIQUE AQUI PRA PARTICIPAR",
+      "destination": "https://pay.onprofit.com.br/hjgVEN8l?off=Ccspdw",
+      "pulse": false,
+      "target": false,
+      "id": "SdfXIT"
+     },
+     "effects": {
+      "starts": 0
+     },
+     "roles": [],
+     "step": "K4Oofq"
+    },
+    {
+     "id": "z8UcU1",
+     "title": "Texto",
+     "icon": "text",
+     "type": "text",
+     "design": [],
+     "content": {
+      "text": "<p class=\"ql-align-center\"><span class=\"ql-size-small\" style=\"background-color: rgb(250, 204, 21); color: rgb(9, 9, 11);\">Próxima&nbsp;turma  </span><strong class=\"ql-size-small\" style=\"background-color: rgb(250, 204, 21); color: rgb(9, 9, 11);\">04/01/27</strong></p>",
+      "id": "w9xEdh",
+      "name": "6qHYMv"
+     },
+     "effects": {
+      "starts": 0
+     },
+     "step": "K4Oofq"
+    },
+    {
+     "id": "NSRC1j",
+     "title": "Texto",
+     "icon": "text",
+     "type": "text",
+     "design": [],
+     "content": {
+      "text": "<h2 class=\"ql-align-center\"><strong style=\"color: rgb(148, 126, 164); background-color: inherit;\">O&nbsp;desafio&nbsp;de&nbsp;pilates&nbsp;em&nbsp;casa&nbsp;50+&nbsp;é&nbsp;pra&nbsp;quem....</strong></h2>",
+      "id": "yLQP2N",
+      "name": "yucfHk"
+     },
+     "effects": {
+      "starts": 0
+     },
+     "step": "K4Oofq"
+    },
+    {
+     "id": "l9CnJW",
+     "title": "Imagem",
+     "icon": "image",
+     "type": "image",
+     "design": [],
+     "content": {
+      "id": "y7Sszn",
+      "image": {
+       "src": "https://media.inlead.cloud/uploads/1310/2026-05-05/hKJBQ-copia-de-copia-de-copia-de-copia-de-copia-de-copia-de-copia-de-copia-de-5kg-em-30-dias-3.png",
+       "type": "image",
+       "width": 1000,
+       "height": 1000
+      },
+      "name": "38YYFq"
+     },
+     "data-type": "image",
+     "step": "K4Oofq"
+    },
+    {
+     "id": "yAJsLf",
+     "title": "Alerta",
+     "icon": "triangle-alert",
+     "type": "alert",
+     "design": {
+      "style": "success",
+      "padding": 6,
+      "borderWidth": 1,
+      "basis": "100",
+      "backgroundColor": "#ffe6e3",
+      "color": "#ec1129",
+      "borderColor": "#fecdc8",
+      "horizontalAlign": "mx-auto"
+     },
+     "content": {
+      "id": "fnUvT6",
+      "text": "<p class=\"ql-align-center\"><span style=\"color: rgb(9, 9, 11);\">O&nbsp;Pilates&nbsp;em&nbsp;casa&nbsp;é&nbsp;</span><strong style=\"color: rgb(9, 9, 11);\">100%&nbsp;seguro</strong><span style=\"color: rgb(9, 9, 11);\">&nbsp;e&nbsp;</span><strong style=\"color: rgb(9, 9, 11);\">recomendado&nbsp;pelos&nbsp;médicos&nbsp;</strong><span style=\"color: rgb(9, 9, 11);\">para&nbsp;o&nbsp;tratamento&nbsp;de&nbsp;todas&nbsp;as&nbsp;patologias,&nbsp;principalmente:</span></p>",
+      "icon": {
+       "type": "none",
+       "value": "check"
+      },
+      "name": "gBYUBo"
+     },
+     "data-type": "alert",
+     "step": "K4Oofq"
+    },
+    {
+     "id": "jqZ9I3",
+     "title": "Espaço",
+     "icon": "arrowsV",
+     "type": "clear",
+     "design": [],
+     "content": {
+      "clear": "h-[1rem]",
+      "id": "pGk6f7",
+      "name": "HilEkE"
+     },
+     "effects": {
+      "starts": 0
+     },
+     "step": "K4Oofq"
+    },
+    {
+     "id": "41rzGm",
+     "title": "Texto",
+     "icon": "text",
+     "type": "text",
+     "design": {
+      "basis": 100
+     },
+     "content": {
+      "text": "<p class=\"ql-align-center\"><strong style=\"color: rgb(138, 151, 133);\">1-Dores&nbsp;na&nbsp;coluna,&nbsp;lombar&nbsp;e&nbsp;cervical;</strong></p><p class=\"ql-align-center\"><strong style=\"color: rgb(138, 151, 133);\">2-Hérnia&nbsp;de&nbsp;disco&nbsp;e&nbsp;bico&nbsp;de&nbsp;papagaio;</strong></p><p class=\"ql-align-center\"><strong style=\"color: rgb(138, 151, 133);\">3-Dores&nbsp;no&nbsp;joelho,&nbsp;quadril&nbsp;e&nbsp;ombro;</strong></p><p class=\"ql-align-center\"><strong style=\"color: rgb(138, 151, 133);\">4-Osteoporose,&nbsp;artrite&nbsp;e&nbsp;artrose;</strong></p><p class=\"ql-align-center\"><strong style=\"color: rgb(138, 151, 133);\">5-Fibromialgia.</strong></p>",
+      "id": "kJWbUB",
+      "name": "vPfQbm"
+     },
+     "effects": {
+      "starts": 0
+     },
+     "step": "K4Oofq"
+    },
+    {
+     "id": "RGcJHp",
+     "title": "Espaço",
+     "icon": "arrowsV",
+     "type": "clear",
+     "design": [],
+     "content": {
+      "clear": "h-[1rem]",
+      "id": "819sPu",
+      "name": "6smkws"
+     },
+     "effects": {
+      "starts": 0
+     },
+     "step": "K4Oofq"
+    },
+    {
+     "id": "YHuv0j",
+     "title": "Preço",
+     "icon": "usdCircle",
+     "type": "price",
+     "design": {
+      "style": "theme",
+      "basis": "74",
+      "layout": "horizontal",
+      "horizontalAlign": "mx-auto"
+     },
+     "content": {
+      "title": "<p><strong style=\"color: rgb(220, 38, 38);\">DE&nbsp;<s>R$97,00&nbsp;</s>&nbsp;</strong></p>",
+      "value": "R$29,90",
+      "before": "60%OFF",
+      "after": "à vista",
+      "redirect": true,
+      "id": "HGJYpl",
+      "name": "mw0kIb",
+      "featured": "ÚLTIMAS VAGAS OFERTA",
+      "type": null
+     },
+     "effects": {
+      "starts": 0
+     },
+     "step": "K4Oofq"
+    },
+    {
+     "id": "tUtJW8",
+     "title": "Espaço",
+     "icon": "arrowsV",
+     "type": "clear",
+     "design": [],
+     "content": {
+      "clear": "h-[1rem]",
+      "id": "HOIocJ",
+      "name": "ATuweo"
+     },
+     "effects": {
+      "starts": 0
+     },
+     "step": "K4Oofq"
+    },
+    {
+     "id": "7PCpKt",
+     "title": "Botão",
+     "icon": "rectangleWide",
+     "type": "button",
+     "design": {
+      "style": "theme",
+      "basis": 100,
+      "pulse": true
+     },
+     "content": {
+      "name": "9MOPIF",
+      "type": "redirect",
+      "label": "CLIQUE AQUI PRA PARTICIPAR",
+      "destination": "https://pay.onprofit.com.br/hjgVEN8l?off=Ccspdw",
+      "pulse": false,
+      "target": false,
+      "id": "lUlAPQ"
+     },
+     "effects": {
+      "starts": 0
+     },
+     "roles": [],
+     "step": "K4Oofq"
+    },
+    {
+     "id": "y7BmjR",
+     "title": "Texto",
+     "icon": "text",
+     "type": "text",
+     "design": [],
+     "content": {
+      "text": "<p class=\"ql-align-center\"><span class=\"ql-size-small\" style=\"color: rgb(9, 9, 11); background-color: rgb(250, 204, 21);\">Próxima&nbsp;turma  </span><strong class=\"ql-size-small\" style=\"color: rgb(9, 9, 11); background-color: rgb(250, 204, 21);\">04/01/27</strong></p>",
+      "id": "rZVmwu",
+      "name": "iMJSK3"
+     },
+     "effects": {
+      "starts": 0
+     },
+     "step": "K4Oofq"
+    },
+    {
+     "id": "q4BGbV",
+     "title": "Texto",
+     "icon": "text",
+     "type": "text",
+     "design": {
+      "basis": 100
+     },
+     "content": {
+      "text": "<h2 class=\"ql-align-center\"><strong style=\"color: rgb(148, 126, 164); background-color: inherit;\">Conheça&nbsp;sua&nbsp;professora</strong></h2>",
+      "id": "OTazFR",
+      "name": "95yyic"
+     },
+     "effects": {
+      "starts": 0
+     },
+     "step": "K4Oofq"
+    },
+    {
+     "id": "DaAmow",
+     "title": "Imagem",
+     "icon": "image",
+     "type": "image",
+     "design": {
+      "basis": "59",
+      "verticalAlign": "self-end",
+      "horizontalAlign": "mx-auto"
+     },
+     "content": {
+      "id": "P8Zfni",
+      "image": {
+       "src": "https://media.inlead.cloud/uploads/1310/2026-04-10/P76Or-copia-de-copia-de-copia-de-copia-de-copia-de-copia-de-copia-de-5kg-em-30-dias-9.png",
+       "type": "image",
+       "width": 1000,
+       "height": 1000
+      },
+      "name": "megS2K"
+     },
+     "data-type": "image",
+     "step": "K4Oofq",
+     "effects": {
+      "starts": 0
+     }
+    },
+    {
+     "id": "4zC3wG",
+     "title": "Texto",
+     "icon": "text",
+     "type": "text",
+     "design": {
+      "basis": 100
+     },
+     "content": {
+      "text": "<p><span style=\"color: rgb(9, 9, 11);\">Eu&nbsp;me&nbsp;chamo&nbsp;Lays&nbsp;Trancoso,&nbsp;sou&nbsp;profissional&nbsp;de&nbsp;educação&nbsp;física&nbsp;e&nbsp;</span><strong style=\"color: rgb(9, 9, 11);\">professora&nbsp;de&nbsp;pilates&nbsp;certificada&nbsp;há&nbsp;mais&nbsp;de&nbsp;7&nbsp;anos.</strong></p><p><span style=\"color: rgb(9, 9, 11);\">Já&nbsp;ajudei&nbsp;mais&nbsp;de&nbsp;</span><strong style=\"color: rgb(9, 9, 11);\">20&nbsp;mil&nbsp;mulheres&nbsp;acima&nbsp;dos&nbsp;50&nbsp;anos</strong><span style=\"color: rgb(9, 9, 11);\">&nbsp;a&nbsp;recuperar&nbsp;os&nbsp;músculos,&nbsp;melhorar&nbsp;a&nbsp;qualidade&nbsp;de&nbsp;vida&nbsp;e&nbsp;diminuir&nbsp;as&nbsp;dores.</span></p><p><span style=\"color: rgb(9, 9, 11);\">Sou&nbsp;conhecida&nbsp;como&nbsp;uma&nbsp;das&nbsp;</span><strong style=\"color: rgb(9, 9, 11);\">maiores&nbsp;refêrencias&nbsp;de&nbsp;pilates&nbsp;em&nbsp;casa&nbsp;no&nbsp;Brasil.&nbsp;&nbsp;</strong></p>",
+      "id": "OaI0mz",
+      "name": "TpSsUS"
+     },
+     "effects": {
+      "starts": 0
+     },
+     "step": "K4Oofq"
+    },
+    {
+     "id": "b8VbX6",
+     "title": "Espaço",
+     "icon": "arrowsV",
+     "type": "clear",
+     "design": [],
+     "content": {
+      "clear": "h-[1rem]",
+      "id": "84jKV2",
+      "name": "9eRU6c"
+     },
+     "effects": {
+      "starts": 0
+     },
+     "step": "K4Oofq"
+    },
+    {
+     "id": "OvkalS",
+     "title": "Preço",
+     "icon": "usdCircle",
+     "type": "price",
+     "design": {
+      "style": "theme",
+      "basis": "74",
+      "layout": "horizontal",
+      "horizontalAlign": "mx-auto"
+     },
+     "content": {
+      "title": "<p><strong style=\"color: rgb(220, 38, 38);\">DE&nbsp;<s>R$97,00&nbsp;</s>&nbsp;</strong></p>",
+      "value": "R$29,90",
+      "before": "60%OFF",
+      "after": "à vista",
+      "redirect": true,
+      "id": "OLE1eM",
+      "name": "1uRKIx",
+      "featured": "ÚLTIMAS VAGAS OFERTA",
+      "type": null
+     },
+     "effects": {
+      "starts": 0
+     },
+     "step": "K4Oofq"
+    },
+    {
+     "id": "A5xgFY",
+     "title": "Espaço",
+     "icon": "arrowsV",
+     "type": "clear",
+     "design": [],
+     "content": {
+      "clear": "h-[1rem]",
+      "id": "mfihjz",
+      "name": "fZnxuL"
+     },
+     "effects": {
+      "starts": 0
+     },
+     "step": "K4Oofq"
+    },
+    {
+     "id": "NBnggy",
+     "title": "Botão",
+     "icon": "rectangleWide",
+     "type": "button",
+     "design": {
+      "style": "theme",
+      "basis": 100,
+      "pulse": true
+     },
+     "content": {
+      "name": "SgOws8",
+      "type": "redirect",
+      "label": "CLIQUE AQUI PRA PARTICIPAR",
+      "destination": "https://pay.onprofit.com.br/hjgVEN8l?off=Ccspdw",
+      "pulse": false,
+      "target": false,
+      "id": "kvHC7o"
+     },
+     "effects": {
+      "starts": 0
+     },
+     "roles": [],
+     "step": "K4Oofq"
+    },
+    {
+     "id": "CKlVye",
+     "title": "Texto",
+     "icon": "text",
+     "type": "text",
+     "design": [],
+     "content": {
+      "text": "<p class=\"ql-align-center\"><span class=\"ql-size-small\" style=\"background-color: rgb(250, 204, 21); color: rgb(9, 9, 11);\">Próxima&nbsp;turma  </span><strong class=\"ql-size-small\" style=\"background-color: rgb(250, 204, 21); color: rgb(9, 9, 11);\">04/01/27</strong></p>",
+      "id": "G1yUAA",
+      "name": "Y5Fvw8"
+     },
+     "effects": {
+      "starts": 0
+     },
+     "step": "K4Oofq"
+    }
+   ],
+   "position": {
+    "x": 7488,
+    "y": 0
+   },
+   "chosen": false,
+   "selected": false,
+   "options": {
+    "show_progress": false,
+    "show_logo": true
+   }
+  }
+ ],
+ "design": {
+  "logo": {
+   "type": "image",
+   "src": "https://media.inlead.cloud/uploads/1310/2026-05-04/Mfadi-copia-de-copia-de-pilates-em-casa-3.png",
+   "width": 1080,
+   "height": 1080
+  },
+  "themeColor": "#8A9785",
+  "contentColor": "#947EA4",
+  "titleColor": "#030712",
+  "backgroundColor": "#FFFDF3",
+  "featuredFont": "montserrat",
+  "contentFont": "inter",
+  "titleSize": 0.5,
+  "contentSize": 16,
+  "rounded": "rounded-2xl",
+  "elementSize": "56px",
+  "container": "max-w-[34rem]",
+  "gap": ".25",
+  "header": {
+   "progress": "default"
+  }
+ },
+ "navigation": [],
+ "scripts": {
+  "header": "<!-- Google Tag Manager -->\n<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src=\"https://gtm-pilates.laystrancoso.com/6vqjcqteazd.js?\"+i;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','dfseb8p=DR5cIiA8Tj1TTC0pNis0TBJHU0tFVwcEWRYAHAcFEQsKGQ4WG18ABQk%3D');</script>\n<!-- End Google Tag Manager -->"
+ },
+ "webhook": [],
+ "seo": [],
+ "traffic": false,
+ "settings": [],
+ "schemaVersion": 3,
+ "version": "v2"
+}

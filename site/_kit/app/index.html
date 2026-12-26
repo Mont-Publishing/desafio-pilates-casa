@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>App</title>
+<link rel="icon" href="/favicon.png">
+<link rel="manifest" id="manifest" href="/api/app/manifest">
+<style>
+/* Base do /app-edna (retrato-amor): fundo cinza-claro, cartões brancos, barra de baixo com 4 ícones. */
+:root{
+  --fundo:#f0f2f5; --cartao:#fff; --texto:#1c1e21; --sub:#65676b; --linha:#e4e6eb;
+  --primaria:#8e2350; --destaque:#e0457b; --verde:#2e9e5b; --verm:#d93d4a;
+  --fonte-titulo:Georgia,'Times New Roman',serif; --fonte:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --r:12px; --sombra:0 1px 2px rgba(0,0,0,.12);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:var(--fundo);color:var(--texto);font:400 16px/1.5 var(--fonte);overflow:hidden}
+::-webkit-scrollbar{display:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+img{display:block;max-width:100%}
+a{color:inherit}
+[hidden]{display:none!important}
+@keyframes entra{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes sobe{from{transform:translateY(100%)}}
+@keyframes gira{to{transform:rotate(360deg)}}
+
+#app{position:relative;height:100%;overflow-y:auto;overflow-x:hidden;padding-bottom:84px}
+.tela{display:none;max-width:600px;margin:0 auto}
+.tela.on{display:block;animation:entra .3s ease}
+
+.topbar{position:sticky;top:0;z-index:40;background:var(--cartao);display:flex;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top) + 8px) 12px 8px;border-bottom:1px solid var(--linha)}
+.marca{display:flex;align-items:center;gap:8px;cursor:pointer;min-width:0}
+.marca img{width:34px;height:34px;border-radius:8px;object-fit:cover}
+.marca b{font:700 25px/1 var(--fonte-titulo);color:var(--primaria);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar .ic{margin-left:auto;width:42px;height:42px;border-radius:50%;background:var(--linha);display:grid;place-items:center;position:relative;flex:none}
+.ic svg,nav svg{width:22px;height:22px}
+.badge{position:absolute;top:-3px;right:-3px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#e41e3f;color:#fff;font:700 12px/20px var(--fonte);text-align:center;border:2px solid var(--cartao)}
+.badge:empty{display:none}
+
+nav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;background:var(--cartao);border-top:1px solid var(--linha);padding:4px 4px calc(env(safe-area-inset-bottom) + 4px)}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font:700 11.5px/1.2 var(--fonte);color:var(--sub);padding:6px 2px;position:relative}
+nav button svg{width:26px;height:26px}
+nav button.on{color:var(--primaria)}
+nav button.on::before{content:'';position:absolute;top:-5px;left:22%;right:22%;height:3px;border-radius:0 0 3px 3px;background:var(--primaria)}
+nav .badge{top:0;right:calc(50% - 26px)}
+
+.titulo-tela{font:800 22px/1.2 var(--fonte);padding:16px 12px 10px}
+.post{background:var(--cartao);box-shadow:var(--sombra);margin-bottom:8px}
+@media(min-width:600px){.post{border-radius:var(--r)}}
+.p-cab{display:flex;align-items:center;gap:10px;padding:12px 12px 8px}
+.av{width:42px;height:42px;border-radius:50%;object-fit:cover;flex:none;background:var(--primaria);color:#fff;display:grid;place-items:center;font:800 17px var(--fonte)}
+.p-cab b{display:block;font:700 15.5px/1.25 var(--fonte)}
+.p-cab small{display:block;font-size:13px;color:var(--sub);line-height:1.3}
+.selo-p{margin-left:auto;flex:none;font:800 10.5px/1 var(--fonte);letter-spacing:.06em;text-transform:uppercase;color:var(--primaria);background:color-mix(in srgb,var(--destaque) 14%,#fff);padding:6px 8px;border-radius:6px}
+.p-txt{padding:0 12px 12px;font-size:16px;line-height:1.5;white-space:pre-line}
+.p-foto{position:relative;background:var(--linha);cursor:pointer}
+.p-foto img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.p-foto.trava img{filter:blur(6px) brightness(.85);transform:scale(1.05)}
+.cadeado{position:absolute;inset:0;display:grid;place-items:center}
+.cadeado span{background:rgba(0,0,0,.65);color:#fff;border-radius:999px;padding:8px 14px;font:700 14px var(--fonte)}
+.p-acoes{padding:10px 12px 12px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;border-radius:10px;font:800 15.5px var(--fonte);background:var(--primaria);color:#fff;text-decoration:none;text-align:center;padding:10px 14px}
+.btn.sec{background:var(--linha);color:var(--texto)}
+.btn.verde{background:var(--verde)}
+.btn:disabled{opacity:.6}
+.preco{display:flex;align-items:baseline;gap:8px;margin:0 12px 10px}
+.preco s{color:var(--sub);font-size:14px}
+.preco strong{font:800 22px var(--fonte);color:var(--primaria)}
+
+.lista{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 8px 12px}
+.card{background:var(--cartao);border-radius:var(--r);box-shadow:var(--sombra);overflow:hidden;display:flex;flex-direction:column;cursor:pointer;text-align:left}
+.card .capa{aspect-ratio:1;background:linear-gradient(135deg,var(--primaria),var(--destaque));display:grid;place-items:center;color:#fff;font:800 34px var(--fonte-titulo);position:relative}
+.card .capa img{width:100%;height:100%;object-fit:cover}
+.card.trava .capa img{filter:blur(4px) brightness(.8)}
+.card .capa i{position:absolute;right:8px;top:8px;font-style:normal;background:rgba(0,0,0,.6);color:#fff;border-radius:999px;font:700 12px var(--fonte);padding:4px 8px}
+.card div.inf{padding:10px;display:flex;flex-direction:column;gap:2px;flex:1}
+.card b{font:700 14.5px/1.3 var(--fonte)}
+.card small{color:var(--sub);font-size:13px}
+.card .pr{margin-top:auto;padding-top:6px;font:800 15px var(--fonte);color:var(--primaria)}
+.card .pr.ok{color:var(--verde)}
+
+.aviso{display:flex;gap:12px;align-items:center;padding:12px;background:var(--cartao);border-bottom:1px solid var(--linha);cursor:pointer}
+.aviso .ico{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:22px;flex:none;background:var(--linha)}
+.aviso p{font-size:15px;line-height:1.4}
+.aviso small{display:block;font-size:13px;color:var(--sub);margin-top:2px}
+.aviso.pix{box-shadow:inset 4px 0 0 var(--verm)}
+.aviso.ok{box-shadow:inset 4px 0 0 var(--verde)}
+.vazio{padding:28px 16px;text-align:center;color:var(--sub)}
+
+.prod{padding:0 0 24px}
+.voltar{display:flex;align-items:center;gap:6px;padding:12px;font:700 15px var(--fonte);color:var(--primaria)}
+.prod .capa-g{background:linear-gradient(135deg,var(--primaria),var(--destaque));aspect-ratio:16/9;display:grid;overflow:hidden;position:relative;place-items:center;color:#fff;font:800 40px var(--fonte-titulo)}
+.prod .capa-g img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.prod h1{font:700 28px/1.15 var(--fonte-titulo);padding:16px 12px 6px}
+.prod .desc{padding:0 12px 12px;color:var(--sub)}
+.bloco{background:var(--cartao);box-shadow:var(--sombra);margin:0 0 8px;padding:14px 12px}
+@media(min-width:600px){.bloco{border-radius:var(--r)}}
+.bloco h3{font:800 17px/1.3 var(--fonte);margin-bottom:6px}
+.bloco p{white-space:pre-line}
+.bloco img{width:100%;border-radius:8px}
+.bloco audio,.bloco video{width:100%}
+.bloco iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:8px}
+.bloco small{display:block;color:var(--sub);font-size:13px;margin-top:6px}
+.dias{margin:8px 0}
+.dia{display:flex;align-items:center;gap:10px;padding:14px 12px;background:var(--cartao);border-bottom:1px solid var(--linha);cursor:pointer;width:100%;text-align:left}
+.dia .n{width:38px;height:38px;border-radius:50%;background:var(--primaria);color:#fff;display:grid;place-items:center;font:800 15px var(--fonte);flex:none}
+.dia.trava{cursor:default;color:var(--sub)}
+.dia.trava .n{background:var(--linha);color:var(--sub)}
+.dia small{display:block;font-size:13px;color:var(--sub)}
+.dia-corpo{padding:8px 0}
+
+.perfil{background:var(--cartao);box-shadow:var(--sombra);padding:24px 16px;text-align:center;margin-bottom:8px}
+.perfil .av{width:84px;height:84px;margin:0 auto 10px;font-size:34px}
+.perfil h2{font:700 26px/1.2 var(--fonte-titulo)}
+.perfil p{color:var(--sub);font-size:14px}
+.opcoes{background:var(--cartao);box-shadow:var(--sombra)}
+.opcoes button,.opcoes a{display:flex;align-items:center;gap:12px;width:100%;padding:16px 14px;border-bottom:1px solid var(--linha);font:600 15.5px var(--fonte);text-decoration:none;text-align:left}
+
+.veu{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.5);display:none;align-items:flex-end;justify-content:center}
+.veu.on{display:flex}
+.folha{width:100%;max-width:600px;max-height:92vh;overflow-y:auto;background:var(--cartao);border-radius:16px 16px 0 0;padding:22px 16px calc(env(safe-area-inset-bottom) + 20px);position:relative;animation:sobe .3s ease}
+.folha::before{content:'';position:absolute;top:8px;left:50%;transform:translateX(-50%);width:40px;height:4px;border-radius:2px;background:#ccd0d5}
+.folha .fechar{position:absolute;right:4px;top:4px;width:48px;height:48px;display:grid;place-items:center;color:var(--sub);font-size:20px}
+.folha h3{font:800 20px/1.25 var(--fonte);margin:10px 36px 12px 0}
+.pix-cab{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--linha)}
+.pix-cab strong{font:800 24px/1 var(--fonte);color:var(--primaria);white-space:nowrap}
+.qr{width:220px;height:220px;margin:14px auto;border-radius:10px;border:1px solid var(--linha);background:#fff}
+textarea{width:100%;font:13px/1.4 ui-monospace,monospace;border:1px solid var(--linha);border-radius:10px;padding:10px;resize:none;height:76px;margin-bottom:10px;color:var(--texto);background:var(--fundo)}
+.esperando{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--sub);font-weight:700;margin-top:12px}
+.esperando i{width:16px;height:16px;border:2px solid var(--linha);border-top-color:var(--primaria);border-radius:50%;animation:gira .8s linear infinite}
+.pix-timer{font-size:14px;color:var(--verm);font-weight:600;text-align:center;margin-top:8px}
+.passos{font-size:14px;color:var(--sub);padding-left:18px;margin:8px 0 12px}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#1c1e21;color:#fff;padding:10px 16px;border-radius:999px;font:600 14px var(--fonte);z-index:80;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;text-align:center}
+.toast.on{opacity:1}
+.carregando{display:grid;place-items:center;height:60vh;color:var(--sub)}
+</style>
+<!-- kit-ofertas:inicio -->
+<script src="/_kit/oferta.js"></script>
+<script src="/_kit/kit.js"></script>
+<!-- kit-ofertas:fim -->
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <div class="marca" onclick="ir('inicio')"><img id="logo" alt="" hidden><b id="nome-app">App</b></div>
+    <button class="ic" onclick="ir('avisos')" aria-label="Avisos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="badge j-badge"></span></button>
+  </header>
+  <section class="tela on" id="t-inicio"><div class="carregando">Carregando...</div></section>
+  <section class="tela" id="t-loja"><div class="titulo-tela" id="titulo-loja">Loja</div><div class="lista" id="lista-loja"></div></section>
+  <section class="tela" id="t-avisos"><div class="titulo-tela">Avisos</div><div id="lista-avisos"></div></section>
+  <section class="tela" id="t-eu"></section>
+  <section class="tela prod" id="t-produto"></section>
+</div>
+
+<nav>
+  <button class="on" data-t="inicio" onclick="ir('inicio')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Início</button>
+  <button data-t="loja" onclick="ir('loja')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span id="nav-loja">Loja</span></button>
+  <button data-t="avisos" onclick="ir('avisos')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>Avisos<span class="badge j-badge"></span></button>
+  <button data-t="eu" onclick="ir('eu')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Eu</button>
+</nav>
+
+<div class="veu" id="pix" onclick="if(event.target===this)fechaPix()"><div class="folha" id="pix-c"></div></div>
+<div class="veu" id="instala" onclick="if(event.target===this)this.classList.remove('on')"><div class="folha" id="instala-c"></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function () {
+  "use strict";
+  var O = window.KIT_OFERTA || {}, A = O.app || {}, P = A.produtos || {};
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+  var brl = function (c) { return (c / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" }); };
+  var CHAVE = "kit_app_ref_" + O.slug;
+  var estado = { acesso: null, conteudo: {}, pix: null, timer: null, relogio: null, instalar: null };
+
+  // ---------- link pessoal: /app/?c=REF guarda o ref e limpa a URL ----------
+  var q = new URLSearchParams(location.search), ref = q.get("c") || "";
+  try { if (ref) localStorage.setItem(CHAVE, ref); else ref = localStorage.getItem(CHAVE) || ""; } catch (e) {}
+  if (!ref) { location.replace("/app/login"); return; }
+  if (q.get("c")) history.replaceState(null, "", "/app/" + location.hash);
+  $("manifest").href = "/api/app/manifest?c=" + encodeURIComponent(ref);
+
+  // ---------- identidade visual (oferta.json > app.tema) ----------
+  var tema = A.tema || {}, raiz = document.documentElement.style;
+  Object.keys(tema).forEach(function (k) { raiz.setProperty("--" + k.replace(/[A-Z]/g, function (m) { return "-" + m.toLowerCase(); }), tema[k]); });
+  document.title = A.nome || O.nome || "App";
+  $("nome-app").textContent = A.nome || O.nome || "App";
+  if (A.logo) { $("logo").src = A.logo; $("logo").hidden = false; }
+  if (A.tituloLoja) { $("titulo-loja").textContent = A.tituloLoja; $("nav-loja").textContent = A.tituloLoja; }
+  document.querySelector('meta[name="theme-color"]').content = tema.cartao || "#ffffff";
+
+  function toast(t) { var el = $("toast"); el.textContent = t; el.classList.add("on"); clearTimeout(el._t); el._t = setTimeout(function () { el.classList.remove("on"); }, 2600); }
+  async function api(m, url, corpo) {
+    var r = await fetch(url, { method: m, cache: "no-store", headers: corpo ? { "Content-Type": "application/json" } : {}, body: corpo ? JSON.stringify(corpo) : undefined });
+    var j = await r.json().catch(function () { return {}; });
+    if (r.status === 403 && /Link inválido/.test(j.erro || "")) { try { localStorage.removeItem(CHAVE); } catch (e) {} location.replace("/app/login?e=link"); }
+    if (!r.ok) throw new Error(j.erro || "Não deu certo agora. Tente de novo.");
+    return j;
+  }
+  function prod(id) { var p = P[id] || {}; p.id = id; return p; }
+  function tem(id) { return !!(estado.acesso && estado.acesso.compras[id]); }
+  function avatar(grande) {
+    if (A.avatar) return '<img class="av" src="' + esc(A.avatar) + '" alt="">';
+    return '<span class="av">' + esc((A.autor || A.nome || O.nome || "A").trim().charAt(0).toUpperCase()) + "</span>";
+  }
+  function capaHTML(p, classe) {
+    var ini = esc((p.nome || "?").trim().charAt(0).toUpperCase());
+    return p.capa ? '<img src="' + esc(p.capa) + '" alt="">' : ini;
+  }
+  function quando(iso) {
+    var d = new Date(iso), hoje = new Date();
+    if (d.toDateString() === hoje.toDateString()) return "hoje às " + d.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+    return d.toLocaleDateString("pt-BR", { day: "2-digit", month: "short" });
+  }
+  function proxima(iso) {
+    if (!iso) return "";
+    var d = new Date(iso), amanha = new Date(); amanha.setDate(amanha.getDate() + 1);
+    var h = d.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+    return (d.toDateString() === new Date().toDateString() ? "hoje às " : d.toDateString() === amanha.toDateString() ? "amanhã às " : d.toLocaleDateString("pt-BR") + " às ") + h;
+  }
+
+  // ---------- navegação ----------
+  window.ir = function (t, semHistorico) {
+    document.querySelectorAll(".tela").forEach(function (s) { s.classList.toggle("on", s.id === "t-" + t); });
+    document.querySelectorAll("nav button").forEach(function (b) { b.classList.toggle("on", b.dataset.t === t); });
+    $("app").scrollTop = 0;
+    if (t === "avisos") marcaVistos();
+    if (!semHistorico && location.hash !== "#" + t) history.pushState(null, "", "#" + t);
+  };
+  window.addEventListener("popstate", function () { var h = location.hash.slice(1); if (h.indexOf("p/") === 0) abreProduto(h.slice(2), true); else ir(h || "inicio", true); });
+
+  // ---------- carregar ----------
+  async function carregar() {
+    var r = await Promise.all([api("GET", "/api/app/acesso?c=" + encodeURIComponent(ref)), api("GET", "/api/app/conteudo?c=" + encodeURIComponent(ref))]);
+    estado.acesso = r[0]; estado.conteudo = r[1].produtos || {};
+    montaInicio(); montaLoja(); montaAvisos(); montaEu();
+  }
+
+  function postProduto(id) {
+    var p = prod(id), c = estado.conteudo[id] || {}, dias = c.porDia, extra = "";
+    if (dias) extra = dias.liberadas < dias.total ? "Parte " + dias.liberadas + " de " + dias.total + " liberada · a próxima abre " + proxima(dias.proxima) : "Todas as " + dias.total + " partes liberadas";
+    return '<article class="post"><div class="p-cab">' + avatar() + "<div><b>" + esc(A.autor || A.nome || O.nome) + "</b><small>" + quando(estado.acesso.compras[id]) + '</small></div><span class="selo-p">Liberado</span></div>' +
+      '<div class="p-txt"><b>' + esc(p.nome) + "</b>" + (p.descricao ? "\n" + esc(p.descricao) : "") + (extra ? "\n" + esc(extra) : "") + "</div>" +
+      (p.capa ? '<div class="p-foto" onclick="abreProduto(\'' + esc(id) + '\')"><img src="' + esc(p.capa) + '" alt=""></div>' : "") +
+      '<div class="p-acoes"><button class="btn" onclick="abreProduto(\'' + esc(id) + '\')">Abrir</button></div></article>';
+  }
+  function postVenda(id) {
+    var p = prod(id);
+    return '<article class="post"><div class="p-cab">' + avatar() + "<div><b>" + esc(A.autor || A.nome || O.nome) + '</b><small>Disponível para você</small></div><span class="selo-p">Novo</span></div>' +
+      '<div class="p-txt"><b>' + esc(p.nome) + "</b>" + (p.descricao ? "\n" + esc(p.descricao) : "") + "</div>" +
+      (p.capa ? '<div class="p-foto trava" onclick="comprar(\'' + esc(id) + '\')"><img src="' + esc(p.capa) + '" alt=""><div class="cadeado"><span>🔒 Toque para desbloquear</span></div></div>' : "") +
+      '<div class="preco">' + (p.precoDe ? "<s>" + brl(p.precoDe) + "</s>" : "") + "<strong>" + brl(p.preco) + "</strong></div>" +
+      '<div class="p-acoes"><button class="btn" onclick="comprar(\'' + esc(id) + '\')">Desbloquear agora</button></div></article>';
+  }
+  function montaInicio() {
+    var a = estado.acesso, nome = (a.nome || "").split(" ")[0];
+    var h = '<article class="post"><div class="p-cab">' + avatar() + "<div><b>" + esc(A.autor || A.nome || O.nome) + "</b><small>Boas-vindas</small></div></div>" +
+      '<div class="p-txt">' + (nome ? "<b>Olá, " + esc(nome) + "!</b>\n" : "") + esc(A.boasVindas || "Aqui ficam todas as suas compras. Toque em Abrir para ver cada uma.") + "</div></article>";
+    (a.pixPendentes || []).forEach(function (x) {
+      h += '<article class="post"><div class="p-cab"><span class="av" style="background:var(--verm)">!</span><div><b>Seu Pix está esperando</b><small>' + esc(prod(x.produto).nome) + " · " + brl(x.pix.valor) + '</small></div></div><div class="p-acoes"><button class="btn" onclick="reabrePix(\'' + esc(x.id) + '\')">Ver o Pix</button></div></article>';
+    });
+    Object.keys(a.compras).sort(function (x, y) { return a.compras[y] < a.compras[x] ? -1 : 1; }).forEach(function (id) { h += postProduto(id); });
+    a.loja.forEach(function (id) { h += postVenda(id); });
+    $("t-inicio").innerHTML = h;
+  }
+  function montaLoja() {
+    var a = estado.acesso, ids = Object.keys(a.compras).concat(a.loja), h = "";
+    ids.forEach(function (id) {
+      var p = prod(id), meu = tem(id);
+      h += '<button class="card' + (meu ? "" : " trava") + '" onclick="' + (meu ? "abreProduto" : "comprar") + "('" + esc(id) + "')\">" +
+        '<div class="capa">' + capaHTML(p) + (meu ? "" : "<i>🔒</i>") + '</div><div class="inf"><b>' + esc(p.nome) + "</b>" + (p.dias ? "<small>" + p.dias + " partes, uma por dia</small>" : "") +
+        '<span class="pr' + (meu ? " ok" : "") + '">' + (meu ? "✓ Você tem" : brl(p.preco)) + "</span></div></button>";
+    });
+    $("lista-loja").innerHTML = h || '<p class="vazio">Nada por aqui ainda.</p>';
+  }
+  function avisos() {
+    var a = estado.acesso, lista = [];
+    (a.pixPendentes || []).forEach(function (x) { lista.push({ cls: "pix", ico: "⏳", txt: "Seu Pix de " + brl(x.pix.valor) + " para <b>" + esc(prod(x.produto).nome) + "</b> ainda não caiu.", sub: "Toque para ver o código", acao: "reabrePix('" + esc(x.id) + "')", chave: "pix-" + x.id }); });
+    Object.keys(estado.conteudo).forEach(function (id) {
+      var d = estado.conteudo[id].porDia;
+      if (d && d.liberadas > 1) lista.push({ cls: "", ico: "✨", txt: "Parte " + d.liberadas + " de <b>" + esc(prod(id).nome) + "</b> liberada.", sub: d.proxima ? "A próxima abre " + proxima(d.proxima) : "Todas liberadas", acao: "abreProduto('" + esc(id) + "')", chave: "dia-" + id + "-" + d.liberadas });
+    });
+    Object.keys(a.compras).forEach(function (id) { lista.push({ cls: "ok", ico: "✅", txt: "Pagamento confirmado: <b>" + esc(prod(id).nome) + "</b> liberado.", sub: quando(a.compras[id]), acao: "abreProduto('" + esc(id) + "')", chave: "ok-" + id }); });
+    return lista;
+  }
+  function vistos() { try { return JSON.parse(localStorage.getItem("kit_app_vistos_" + O.slug) || "[]"); } catch (e) { return []; } }
+  function montaAvisos() {
+    var lista = avisos(), v = vistos();
+    $("lista-avisos").innerHTML = lista.map(function (x) { return '<div class="aviso ' + x.cls + '" onclick="' + x.acao + '"><span class="ico">' + x.ico + "</span><div><p>" + x.txt + "</p><small>" + esc(x.sub) + "</small></div></div>"; }).join("") || '<p class="vazio">Nenhum aviso.</p>';
+    var novos = lista.filter(function (x) { return v.indexOf(x.chave) < 0; }).length;
+    document.querySelectorAll(".j-badge").forEach(function (b) { b.textContent = novos ? String(novos) : ""; });
+  }
+  function marcaVistos() {
+    try { localStorage.setItem("kit_app_vistos_" + O.slug, JSON.stringify(avisos().map(function (x) { return x.chave; }))); } catch (e) {}
+    document.querySelectorAll(".j-badge").forEach(function (b) { b.textContent = ""; });
+  }
+  function montaEu() {
+    var a = estado.acesso, n = Object.keys(a.compras).length;
+    $("t-eu").innerHTML = '<div class="perfil"><span class="av">' + esc((a.nome || "?").charAt(0).toUpperCase()) + "</span><h2>" + esc(a.nome || "") + "</h2><p>" + n + (n === 1 ? " compra" : " compras") + "</p></div>" +
+      '<div class="opcoes"><button onclick="instalar()">📲 Colocar o app na tela inicial</button><button onclick="ir(\'loja\')">🛍️ ' + esc(A.tituloLoja || "Loja") + "</button>" +
+      (O.suporte ? '<a href="mailto:' + esc(O.suporte) + '">💬 Falar com o suporte</a>' : "") + '<button onclick="sair()">🚪 Sair deste aparelho</button></div>';
+  }
+
+  // ---------- produto ----------
+  function embed(url) {
+    var m = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/shorts\/)([\w-]{6,})/);
+    if (m) return "https://www.youtube.com/embed/" + m[1];
+    m = url.match(/vimeo\.com\/(\d+)/);
+    if (m) return "https://player.vimeo.com/video/" + m[1];
+    return "";
+  }
+  function blocoHTML(b) {
+    var t = b.titulo ? "<h3>" + esc(b.titulo) + "</h3>" : "", leg = b.legenda ? "<small>" + esc(b.legenda) + "</small>" : "";
+    if (b.tipo === "ext") return '<div class="bloco-ext" data-comp="' + esc(b.componente) + '" data-i="' + (blocosExt.push(b) - 1) + '"></div>';
+    if (b.tipo === "texto") return '<div class="bloco">' + t + "<p>" + esc(b.texto || "") + "</p></div>";
+    if (!b.src) return "";
+    if (b.tipo === "imagem") return '<div class="bloco">' + t + '<img src="' + esc(b.src) + '" alt="" loading="lazy">' + leg + "</div>";
+    if (b.tipo === "audio") return '<div class="bloco">' + t + '<audio controls preload="none" src="' + esc(b.src) + '"></audio>' + leg + "</div>";
+    if (b.tipo === "video") { var e = embed(b.src); return '<div class="bloco">' + t + (e ? '<iframe src="' + esc(e) + '" allowfullscreen allow="autoplay; encrypted-media"></iframe>' : '<video controls preload="metadata" playsinline src="' + esc(b.src) + '"></video>') + leg + "</div>"; }
+    if (b.tipo === "arquivo") return '<div class="bloco">' + t + (b.texto ? "<p>" + esc(b.texto) + "</p><br>" : "") + '<a class="btn" href="' + esc(b.src) + '">⬇ ' + esc(b.rotulo || "Baixar") + "</a></div>";
+    if (b.tipo === "link") return '<div class="bloco">' + t + (b.texto ? "<p>" + esc(b.texto) + "</p><br>" : "") + '<a class="btn" href="' + esc(b.src) + '" target="_blank" rel="noopener">' + esc(b.rotulo || "Abrir") + " →</a></div>";
+    return "";
+  }
+  // Componentes da extensão da oferta (app.scripts): KIT_APP.componentes.<nome> = function (el, bloco, ctx) {...}
+  var blocosExt = [];
+  function montaExt(raizEl) {
+    raizEl.querySelectorAll(".bloco-ext").forEach(function (el) {
+      var b = blocosExt[+el.dataset.i], f = window.KIT_APP.componentes[el.dataset.comp];
+      if (!f) { el.innerHTML = '<div class="bloco"><p>Conteúdo indisponível. Atualize a página.</p></div>'; return; }
+      try { f(el, b, window.KIT_APP); } catch (e) { console.error(e); el.innerHTML = '<div class="bloco"><p>Não deu para abrir agora. Atualize a página.</p></div>'; }
+    });
+  }
+  window.abreProduto = function (id, semHistorico) {
+    var p = prod(id), c = estado.conteudo[id];
+    if (!tem(id) || !c) return comprar(id);
+    blocosExt = [];
+    var h = '<button class="voltar" onclick="history.back()">← Voltar</button><div class="capa-g">' + capaHTML(p) + "</div><h1>" + esc(p.nome) + "</h1>" + (p.descricao ? '<p class="desc">' + esc(p.descricao) + "</p>" : "");
+    h += (c.blocos || []).map(blocoHTML).join("");
+    var d = c.porDia;
+    if (d) {
+      h += '<div class="dias">';
+      for (var i = 0; i < d.total; i++) {
+        var parte = d.partes[i];
+        if (parte) h += '<button class="dia" onclick="var c=this.nextElementSibling;c.hidden=!c.hidden"><span class="n">' + (i + 1) + "</span><div><b>" + esc(parte.titulo) + "</b><small>Liberada · toque para abrir</small></div></button>" +
+          '<div class="dia-corpo"' + (i === d.liberadas - 1 ? "" : " hidden") + ">" + parte.blocos.map(blocoHTML).join("") + "</div>";
+        else h += '<div class="dia trava"><span class="n">🔒</span><div><b>Parte ' + (i + 1) + "</b><small>" + (i === d.liberadas ? "Abre " + esc(proxima(d.proxima)) : "Abre um dia depois da anterior") + "</small></div></div>";
+      }
+      h += "</div>";
+    }
+    $("t-produto").innerHTML = h;
+    montaExt($("t-produto"));
+    document.querySelectorAll(".tela").forEach(function (s) { s.classList.toggle("on", s.id === "t-produto"); });
+    $("app").scrollTop = 0;
+    if (!semHistorico) history.pushState(null, "", "#p/" + id);
+  };
+
+  // ---------- loja: Pix dentro do app ----------
+  window.comprar = async function (id) {
+    var p = prod(id);
+    if (tem(id)) return abreProduto(id);
+    abrePixFolha('<h3>' + esc(p.nome) + '</h3><div class="esperando"><i></i> Gerando seu Pix...</div>');
+    try {
+      var r = await api("POST", "/api/app/pix", { c: ref, produto: id, meta: window.KIT ? KIT.meta() : {} });
+      if (r.pago) { fechaPix(); await carregar(); return abreProduto(id); }
+      if (window.KIT) KIT.evento("AddPaymentInfo", { value: r.pix.valor / 100, currency: "BRL" }, "api-" + r.id);
+      mostraPix(r.id, id, r.pix);
+    } catch (e) { abrePixFolha('<button class="fechar" onclick="fechaPix()">✕</button><h3>Não deu certo</h3><p>' + esc(e.message) + '</p><br><button class="btn" onclick="comprar(\'' + esc(id) + '\')">Tentar de novo</button>'); }
+  };
+  window.reabrePix = function (pedido) {
+    var x = (estado.acesso.pixPendentes || []).filter(function (y) { return y.id === pedido; })[0];
+    if (x) mostraPix(x.id, x.produto, x.pix); else comprar(pedido);
+  };
+  function abrePixFolha(h) { $("pix-c").innerHTML = h; $("pix").classList.add("on"); }
+  window.fechaPix = function () { $("pix").classList.remove("on"); clearTimeout(estado.timer); clearInterval(estado.relogio); estado.pix = null; };
+  function mostraPix(pedido, id, pix) {
+    var p = prod(id), local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+    estado.pix = { pedido: pedido, produto: id };
+    abrePixFolha('<button class="fechar" onclick="fechaPix()">✕</button><h3>Desbloquear</h3><div class="pix-cab"><b>' + esc(p.nome) + "</b><strong>" + brl(pix.valor) + "</strong></div>" +
+      '<img class="qr" src="' + esc(pix.qrCodeImage) + '" alt="QR Code do Pix"><textarea readonly id="pix-codigo">' + esc(pix.brCode) + "</textarea>" +
+      '<button class="btn verde" onclick="copiaPix(this)">Copiar código Pix</button><ol class="passos"><li>Abra o app do seu banco e escolha Pix copia e cola.</li><li>Cole o código e confirme.</li><li>Pronto: libera aqui sozinho.</li></ol>' +
+      '<div class="esperando"><i></i> Aguardando pagamento...</div><p class="pix-timer" id="pix-timer"></p>' +
+      (local ? '<br><button class="btn sec" onclick="simula()">Simular pagamento (teste)</button>' : ""));
+    var fim = new Date(pix.expiraEm).getTime();
+    clearInterval(estado.relogio);
+    estado.relogio = setInterval(function () {
+      var s = Math.max(0, Math.floor((fim - Date.now()) / 1000)), el = $("pix-timer");
+      if (el) el.innerHTML = s ? "Vale por mais <b>" + Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0") + "</b>" : "Esse Pix expirou. Feche e toque em comprar de novo.";
+    }, 1000);
+    vigia();
+  }
+  window.copiaPix = async function (b) {
+    try { await navigator.clipboard.writeText($("pix-codigo").value); } catch (e) { $("pix-codigo").select(); document.execCommand("copy"); }
+    b.textContent = "Código copiado ✓"; setTimeout(function () { b.textContent = "Copiar código Pix"; }, 2500);
+  };
+  function vigia() {
+    clearTimeout(estado.timer);
+    var n = 0;
+    (async function checa() {
+      if (!estado.pix) return;
+      try {
+        var s = await api("GET", "/api/app/pix/status?c=" + encodeURIComponent(ref) + "&id=" + encodeURIComponent(estado.pix.pedido));
+        if (s.pago) return pago(estado.pix.pedido, s.produto, s.valor);
+        if (s.expirado) return;
+      } catch (e) {}
+      n++; estado.timer = setTimeout(checa, n < 100 ? 3000 : 8000);
+    })();
+  }
+  async function pago(pedido, id, valor) {
+    if (window.KIT && valor) KIT.evento("Purchase", { value: valor / 100, currency: "BRL", content_type: "product" }, pedido);
+    fechaPix(); toast("Pagamento confirmado! Liberado ✓");
+    await carregar(); abreProduto(id);
+  }
+  window.simula = async function () {
+    try { var r = await api("POST", "/api/dev/pagar?id=" + encodeURIComponent(estado.pix.pedido)); pago(estado.pix.pedido, estado.pix.produto, r.valor); } catch (e) { toast(e.message); }
+  };
+  document.addEventListener("visibilitychange", function () { if (!document.hidden && estado.pix) vigia(); });
+
+  // ---------- instalar na tela inicial ----------
+  window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); estado.instalar = e; });
+  window.instalar = function () {
+    if (estado.instalar) { estado.instalar.prompt(); estado.instalar = null; return; }
+    var ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    $("instala-c").innerHTML = '<button class="fechar" onclick="this.closest(\'.veu\').classList.remove(\'on\')">✕</button><h3>Colocar na tela inicial</h3>' +
+      (ios ? "<ol class=\"passos\"><li>Toque no botão <b>Compartilhar</b> (quadrado com seta) do Safari.</li><li>Escolha <b>Adicionar à Tela de Início</b>.</li><li>Toque em <b>Adicionar</b>.</li></ol>"
+           : "<ol class=\"passos\"><li>Toque nos <b>três pontinhos</b> do navegador.</li><li>Escolha <b>Adicionar à tela inicial</b> ou <b>Instalar app</b>.</li></ol>") +
+      "<p style=\"color:var(--sub);font-size:14px\">O ícone abre direto no seu app, sem precisar do link.</p>";
+    $("instala").classList.add("on");
+  };
+  window.sair = function () {
+    if (!confirm("Sair deste aparelho? Para entrar de novo, use o link que você recebeu.")) return;
+    try { localStorage.removeItem(CHAVE); } catch (e) {}
+    location.replace("/app/login");
+  };
+
+  window.KIT_APP = Object.assign(window.KIT_APP || {}, {
+    componentes: (window.KIT_APP || {}).componentes || {}, ref: ref, oferta: O, api: api, toast: toast, esc: esc, brl: brl,
+    tem: tem, comprar: function (id) { comprar(id); }, abreProduto: function (id) { abreProduto(id); },
+    recarregar: async function () { await carregar(); }
+  });
+  function carregaScripts() {
+    if (A.css) A.css.forEach(function (href) { var l = document.createElement("link"); l.rel = "stylesheet"; l.href = href; document.head.appendChild(l); });
+    return Promise.all((A.scripts || []).map(function (src) {
+      return new Promise(function (ok) { var s = document.createElement("script"); s.src = src; s.onload = s.onerror = ok; document.head.appendChild(s); });
+    }));
+  }
+
+  Promise.all([carregar(), carregaScripts()]).then(function () {
+    var h = location.hash.slice(1);
+    if (h.indexOf("p/") === 0) abreProduto(h.slice(2), true); else if (h) ir(h, true);
+  }).catch(function (e) { $("t-inicio").innerHTML = '<p class="vazio">' + esc(e.message) + '<br><br><button class="btn" onclick="location.reload()">Tentar de novo</button></p>'; });
+})();
+</script>
+</body>
+</html>

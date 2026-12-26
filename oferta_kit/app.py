@@ -437,6 +437,8 @@ def r_lead(corpo, ip, cab=None):
             uuid.UUID(str(corpo["id"]))
             p = banco().atualizar(str(corpo["id"]), novo, {"status": "neq.pago"})
             if p:
+                # quem volta com o pedido salvo no navegador também é lead (o painel conta pessoas distintas)
+                track.servidor("lead", cab, p)
                 return _json({"id": p["id"]})
         except ValueError:
             pass
